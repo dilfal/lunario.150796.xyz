@@ -2058,7 +2058,7 @@ function openPeriodo(){
   document.getElementById("per_go").onclick=function(){
     var sel=periodoSel(st,new Date()); if(!sel.length)return;
     var snap={dc:st.dc,cr:st.cr,pi:st.pi},a=sel[0].W.inizio||"senza-data",z=sel[sel.length-1].W.inizio||"senza-data";
-    openPrint(function(){return periodoHTML(sel,snap);},function(){var d=new Date();return "diario-get-periodo-"+a+"-"+z+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+".pdf";});
+    openPrint(function(){return periodoHTML(sel,snap);},function(){var d=new Date();return "lunario-periodo-"+a+"-"+z+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+".pdf";});
   };
   upd();
 }
@@ -2091,7 +2091,7 @@ function loadPdfLibs(){
   if(window.html2canvas&&window.jspdf)return Promise.resolve();
   return loadScript("vendor/html2canvas.min.js").then(function(){return loadScript("vendor/jspdf.umd.min.js");});
 }
-function pdfName(){if(printNameFn)return printNameFn();var d=new Date(),v=curView==="storia"&&cur.w?"storia-"+(cur.w.id||""):curView;return "diario-get-"+String(v).replace(/[^\w-]+/g,"-")+"-"+fmtISO(d)+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+".pdf";}
+function pdfName(){if(printNameFn)return printNameFn();var d=new Date(),v=curView==="storia"&&cur.w?"storia-"+(cur.w.id||""):curView;return "lunario-"+String(v).replace(/[^\w-]+/g,"-")+"-"+fmtISO(d)+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+".pdf";}
 /* Ogni .page diventa un'immagine (foglio A4 a grandezza reale, scala 2) e una pagina A4 orizzontale con margine di 8 mm, come la stampa vera */
 function makePdf(html){
   var box=document.createElement("div");box.id="pdfBox";box.innerHTML=html;document.body.appendChild(box);
@@ -2156,7 +2156,7 @@ function fitPreview(){
 function printWeek(){
   ensureInizio(); dropEmpty(); closeModal();
   printFn=function(){return DiaryCard.buildPrint(colorPrint);};
-  printNameFn=function(){var d=new Date();return "diario-get-settimana-"+S.inizio+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+".pdf";};
+  printNameFn=function(){var d=new Date();return "lunario-settimana-"+S.inizio+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+".pdf";};
   var html=printFn();
   document.getElementById("print").innerHTML=html;
   if(!isIosApp()){setTimeout(function(){window.print();},250);return;}
