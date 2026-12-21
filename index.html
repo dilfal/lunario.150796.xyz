@@ -648,6 +648,10 @@ details.more-n summary{cursor:pointer;color:var(--accent);font-size:14px;margin-
 #pdfBox{position:fixed;left:-10000px;top:0;width:281mm;background:#fff}
 #pdfBox .page{margin:0;min-height:0}
 @page{size:A4 landscape;margin:8mm}
+/* Uscita rapida: X sempre visibile in alto a destra (resta ferma anche quando la barra scorre via) */
+.esci{position:fixed;top:calc(env(safe-area-inset-top) + 7px);right:max(10px,env(safe-area-inset-right));z-index:21;width:42px;height:42px;min-height:42px;color:var(--muted);background:var(--surface)}
+.top .wrap:not(.views){padding-right:calc(max(18px,env(safe-area-inset-right)) + 40px)}
+#copertura{position:fixed;inset:0;z-index:999;background:var(--bg)}
 @media print{
   html,body{background:#fff!important;padding:0!important;margin:0!important}
   body>*{display:none!important}
@@ -700,6 +704,9 @@ details.more-n summary{cursor:pointer;color:var(--accent);font-size:14px;margin-
     <button type="button" data-view="guida">Guida</button>
   </nav>
 </header>
+<button type="button" class="tbtn icon esci" id="btnEsci" aria-label="Uscita rapida" title="Uscita rapida">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
 <nav class="tabbar" aria-label="Sezioni">
   <button type="button" data-view="diary"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span>Diary card</span></button>
   <button type="button" data-view="crisi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></i><span>Crisi</span></button>
@@ -4196,6 +4203,24 @@ primo.addEventListener("click",function(){
   else{var f=$("fileIn"); if(f){f.value=""; f.click();}}                                    // apre la scelta del file
 });
 dopo.addEventListener("click",function(){try{localStorage.setItem(CH,String(Date.now()));}catch(e){} box.remove();});
+})();
+</script>
+<script>
+/* ---------- Uscita rapida: salva, svuota la schermata e porta a un sito neutro (sostituisce la pagina nella cronologia) ---------- */
+(function(){
+  var NEUTRA="https://www.internazionale.it/", TITOLO=document.title;
+  function copri(si){var c=document.getElementById("copertura");if(!c&&si){c=document.createElement("div");c.id="copertura";c.setAttribute("aria-hidden","true");document.body.appendChild(c);}if(c)c.hidden=!si;}
+  function esci(){
+    try{saveNow();}catch(e){}
+    try{closeModal();}catch(e){}
+    [].forEach.call(document.querySelectorAll("audio,video"),function(m){try{m.pause();}catch(e){}});
+    [].forEach.call(document.querySelectorAll("main"),function(m){while(m.firstChild)m.removeChild(m.firstChild);});
+    ["sheet","print"].forEach(function(i){var e=document.getElementById(i);if(e)e.textContent="";});
+    copri(true);document.title="Internazionale";
+    location.replace(NEUTRA);
+  }
+  document.getElementById("btnEsci").addEventListener("click",esci);
+  window.addEventListener("pageshow",function(e){if(e.persisted){location.reload();}else{document.title=TITOLO;}});
 })();
 </script>
 <script>
