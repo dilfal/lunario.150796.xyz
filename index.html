@@ -458,7 +458,7 @@ details.gbox>summary small{display:block;font-weight:400;color:var(--muted);font
 #v-diary .seg button{border:0;background:transparent;border-radius:999px;padding:8px 18px;min-height:40px;cursor:pointer;font-weight:600;color:var(--muted)}
 #v-diary .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
-#v-diary .fast{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0 0;cursor:pointer;user-select:none}
+#v-diary .fast{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px;cursor:pointer;user-select:none}
 #v-diary .fast .sw{width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s}
 #v-diary .fast .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
 #v-diary .fast[aria-checked="true"] .sw{background:var(--accent)}
@@ -733,7 +733,6 @@ details.more-n summary{cursor:pointer;color:var(--accent);font-size:14px;margin-
 <div class="wrap"><div id="warnStore" class="warn" hidden>Questo browser non riesce a salvare i dati (forse è attiva la navigazione privata). Prima di chiudere la pagina usa <b>Menu → Esporta o carica i dati</b>, altrimenti andranno persi.</div></div>
 
 <main class="wrap" id="v-diary" hidden>
-  <p class="privacy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Tutto si salva da solo su questo dispositivo. Solo se attivi i promemoria, un server conserva un indirizzo anonimo e gli orari scelti.</span></p>
 
   <div id="dcEnd" class="endweek" hidden></div>
   <div id="dcPrintWrap" style="margin:0 0 12px"><button type="button" class="tbtn primary" id="dcPrintWeek" style="width:100%;min-height:48px;justify-content:center">⎙ Stampa la settimana</button></div>
@@ -794,11 +793,6 @@ details.more-n summary{cursor:pointer;color:var(--accent);font-size:14px;margin-
       <button type="button" data-slot="p" aria-pressed="false">Pomeriggio</button>
     </div>
   </div>
-  <div class="fast" id="dcFast" role="switch" aria-checked="false" tabindex="0">
-    <span class="sw"></span>
-    <span><b>Oggi ho fatto il digiuno religioso</b><small>Facoltativo: serve a distinguerlo dal saltare i pasti</small></span>
-  </div>
-
   <div class="slots" id="dcSlots"></div>
 
   <div class="dcbottom">
@@ -811,7 +805,6 @@ details.more-n summary{cursor:pointer;color:var(--accent);font-size:14px;margin-
 
 <main class="wrap" id="v-crisi" hidden>
   <div class="col">
-    <p class="privacy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Tutto si salva da solo su questo dispositivo. Solo se attivi i promemoria, un server conserva un indirizzo anonimo e gli orari scelti.</span></p>
     <div id="cbox"></div>
   </div>
 </main>
@@ -842,7 +835,7 @@ var LEG=["per niente","un poco","alquanto","piuttosto forte","molto forte","fort
 var GG=["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
 var GGL=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
 var MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
-var SUGG=["Evitamento","Rimuginio","Aggressività verbale","Shopping impulsivo","Cellulare / social","Saltare i pasti","Abbuffate","Isolarmi","Pulizie eccessive","Litigare / scatti d'ira"];
+var SUGG=["Evitamento","Rimuginio","Aggressività verbale","Messaggi a caldo","Litigare / scatti d'ira","Telefono","Chiedere rassicurazioni","Diventare fredda","Isolarmi","Giudicarmi","Shopping impulsivo","Saltare i pasti","Abbuffate","Pulizie eccessive","Rabbia sugli oggetti","Autolesionismo"];
 var SLOTS={m:"Mattina",p:"Pomeriggio"};
 var A, cur={d:0,s:"m"};
 function $(id){return document.getElementById(id);}
@@ -912,6 +905,7 @@ function slotHTML(d,s){
   EMO.forEach(function(e){h+=rate(e,p+"e_"+e.toLowerCase());});
   h+='</div><div class="legend">0 = per niente · 1 = un poco · 2 = alquanto · 3 = piuttosto forte · 4 = molto forte · 5 = fortissimo</div></div>';
   h+='<div class="card"><h3>Note</h3><div class="pad">'+
+     '<div class="fast" role="switch" aria-checked="'+(get("d"+d+".dig")==="1"?"true":"false")+'" tabindex="0"><span class="sw"></span><span><b>Oggi ho fatto il digiuno religioso</b><small>Facoltativo: serve a distinguerlo dal saltare i pasti</small></span></div>'+
      '<div class="field" style="margin:0"><label for="t_'+p+'al">Altro <span style="font-weight:400;color:var(--muted)">(facoltativo, breve)</span></label><textarea class="short" id="t_'+p+'al" data-dk="'+p+'altro" maxlength="120" placeholder="Es. cosa ho comprato, quanto…">'+esc(get(p+"altro"))+'</textarea></div>'+
      '</div></div>';
   return h+'</section>';
@@ -951,7 +945,6 @@ function centerDay(){
 function renderDay(){
   var dt=dayDate(cur.d);
   $("dcDayTitle").textContent=dt?(GGL[dt.getDay()]+" "+dt.getDate()+" "+MESI[dt.getMonth()]):("Giorno "+(cur.d+1));
-  $("dcFast").setAttribute("aria-checked",get("d"+cur.d+".dig")==="1"?"true":"false");
   $("dcSlots").innerHTML=slotHTML(cur.d,"m")+slotHTML(cur.d,"p");
   view().querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.slot===cur.s));});
   renderNav();
@@ -1040,9 +1033,9 @@ document.addEventListener("change",function(ev){
   var el=ev.target; if(!el.dataset||!el.dataset.dk)return;
   if(/^c\d$/.test(el.dataset.dk))renderDay();
 });
-function toggleFast(){var k="d"+cur.d+".dig",nv=get(k)==="1"?"":"1";set(k,nv);$("dcFast").setAttribute("aria-checked",nv?"true":"false");renderDays();}
-$("dcFast").addEventListener("click",toggleFast);
-$("dcFast").addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();toggleFast();}});
+function toggleFast(){var k="d"+cur.d+".dig",nv=get(k)==="1"?"":"1";set(k,nv);[].forEach.call(document.querySelectorAll("#dcSlots .fast"),function(f){f.setAttribute("aria-checked",nv?"true":"false");});renderDays();}
+$("dcSlots").addEventListener("click",function(e){if(e.target.closest(".fast"))toggleFast();});
+$("dcSlots").addEventListener("keydown",function(e){if(e.target.closest(".fast")&&(e.key===" "||e.key==="Enter")){e.preventDefault();toggleFast();}});
 function move(dir){
   if(wide()){cur.d=Math.min(6,Math.max(0,cur.d+dir));}
   else if(dir>0){if(cur.s==="m")cur.s="p";else if(cur.d<6){cur.d++;cur.s="m";}}
@@ -1510,7 +1503,8 @@ document.getElementById("btnMenu").onclick=function(){
     '<button class="tbtn" id="m_per">⎙ PDF di un periodo</button>'+
     '<div class="field" style="margin:6px 0 0"><div class="lab">Aspetto</div><div class="themeseg" id="themeSeg">'+
       '<button type="button" data-th="auto">Automatico</button><button type="button" data-th="light">Chiaro</button><button type="button" data-th="dark">Scuro</button></div></div>'+
-    '<button class="tbtn" data-close>Chiudi</button></div>'+
+    '<button class="tbtn" data-close>Chiudi</button>'+
+    '<p class="privacy" style="margin:12px 2px 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Tutto si salva da solo su questo dispositivo. Solo se attivi i promemoria, un server conserva un indirizzo anonimo e gli orari scelti.</span></p></div>'+
     '<p class="love">Made with love <span class="heart" aria-hidden="true">♥</span></p>');
   document.getElementById("m_tr").onclick=showTransfer;
   document.getElementById("m_week").onclick=function(){setTimeout(printWeek,0);};
@@ -2169,7 +2163,7 @@ function fitPreview(){
    Dal browser parte subito la stampa; sull'iPhone con l'app sulla Home si mostra l'anteprima con il solo pulsante del PDF */
 function printWeek(){
   ensureInizio(); dropEmpty(); closeModal();
-  printFn=function(){return DiaryCard.buildPrint(colorPrint);};
+  printFn=function(){return DiaryCard.buildPrint(true);};   /* sempre a colori, a prescindere dalla preferenza (che vale per gli altri percorsi) */
   printNameFn=function(){var d=new Date();return "lunario-settimana-"+S.inizio+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+".pdf";};
   var html=printFn();
   document.getElementById("print").innerHTML=html;
