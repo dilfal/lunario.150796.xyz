@@ -6,3 +6,6 @@ desktop.ini
 *.md
 docs/
 tools/
+
+# materiale grezzo delle immagini (si tiene solo sul computer)
+arte_grezza/
