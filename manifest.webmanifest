@@ -1,6 +1,6 @@
 {
-  "name": "Diario GET",
-  "short_name": "Diario GET",
+  "name": "Lunario",
+  "short_name": "Lunario",
   "lang": "it",
   "start_url": "./",
   "scope": "./",
