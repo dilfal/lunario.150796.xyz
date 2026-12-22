@@ -686,7 +686,7 @@ details.more-n[open] summary{margin-bottom:0}
 #pdfBox{position:fixed;left:-10000px;top:0;width:281mm;background:#fff}
 #pdfBox .page{margin:0;min-height:0}
 @page{size:A4 landscape;margin:8mm}
-/* Uscita rapida: X sempre visibile in alto a destra (resta ferma anche quando la barra scorre via) */
+/* Uscita rapida: pulsante sempre visibile in alto a destra (resta ferma anche quando la barra scorre via) */
 .esci{position:fixed;top:calc(env(safe-area-inset-top) + 5px);right:max(10px,env(safe-area-inset-right));z-index:21;width:44px;height:44px;min-height:44px;color:var(--muted);background:var(--surface)}
 .top .wrap:not(.views){padding-right:calc(max(18px,env(safe-area-inset-right)) + 54px)}
 @media (max-width:360px){.top .wrap:not(.views){padding-right:calc(max(18px,env(safe-area-inset-right)) + 48px)}}
@@ -745,7 +745,7 @@ details.more-n[open] summary{margin-bottom:0}
   </nav>
 </header>
 <button type="button" class="tbtn icon esci" id="btnEsci" aria-label="Uscita rapida" title="Uscita rapida">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
 </button>
 <nav class="tabbar" aria-label="Sezioni">
   <button type="button" data-view="diary"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span>Diary card</span></button>
@@ -1272,13 +1272,14 @@ function blank(){return {app:"diarioget",ver:1,wk:newId(),nome:"",inizio:"",f:{}
 var illeggibile=false;   /* c'è qualcosa di salvato che non si riesce a leggere */
 var protetto=false;      /* non se n'è potuta fare una copia: l'avvio non lo sovrascrive */
 var COPIA=SK+".illeggibile";
+var grezzo=null;          /* il testo illeggibile così com'è, per poterlo salvare in un file */
 function load(){
   var raw=null;
   try{raw=localStorage.getItem(SK); if(raw){var o=JSON.parse(raw); if(o&&o.app==="diarioget"&&Array.isArray(o.crisi)){if(!o.f||typeof o.f!=="object")o.f={};if(!o.pian)o.pian=blankPian();if(!Array.isArray(o.check))o.check=[];if(!o.cassa)o.cassa=blankCassa();
     if(!Array.isArray(o.arch))o.arch=[];if(!Array.isArray(o.storia))o.storia=[];if(typeof o.archMesi!=="number")o.archMesi=3;return o;}
     illeggibile=true;}}catch(e){illeggibile=true;}
   /* Prima di qualunque salvataggio se ne tiene una copia identica; una copia più vecchia non si tocca */
-  if(illeggibile&&raw){try{var v=localStorage.getItem(COPIA); if(v===null)localStorage.setItem(COPIA,raw); else if(v!==raw)protetto=true;}catch(e){protetto=true;}}
+  if(illeggibile&&raw){grezzo=raw;try{var v=localStorage.getItem(COPIA); if(v===null)localStorage.setItem(COPIA,raw); else if(v!==raw)protetto=true;}catch(e){protetto=true;}}
   return blank();
 }
 var saveT=null;
@@ -1605,18 +1606,19 @@ function exportJSON(){
   dropEmpty();
   return JSON.stringify({app:"diarioget",ver:1,wk:S.wk,exported:Date.now(),nome:S.nome,inizio:S.inizio,f:S.f,crisi:S.crisi,pian:S.pian,check:S.check,cassa:S.cassa,arch:S.arch,storia:S.storia,archMesi:S.archMesi});
 }
-function exportData(){
-  var txt=exportJSON(),name=fileName();
-  var file=null; try{file=new File([txt],name,{type:"application/json"});}catch(e){}
+function exportData(){consegna(exportJSON(),fileName(),"application/json");}
+/* Un file all'utente: dal menu Condividi dove c'è (iPhone), altrimenti scaricato */
+function consegna(txt,name,tipo){
+  var file=null; try{file=new File([txt],name,{type:tipo});}catch(e){}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-    navigator.share({files:[file],title:"Dati Lunario"}).catch(function(e){if(e&&e.name!=="AbortError")download(txt,name);});
-  }else download(txt,name);
+    navigator.share({files:[file],title:"Dati Lunario"}).catch(function(e){if(e&&e.name!=="AbortError")download(txt,name,tipo);});
+  }else download(txt,name,tipo);
 }
-function download(txt,name){
-  var url=URL.createObjectURL(new Blob([txt],{type:"application/json"}));
+function download(txt,name,tipo){
+  var url=URL.createObjectURL(new Blob([txt],{type:tipo}));
   var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},4000);
-  ask("File salvato","<p>Il file <b>"+esc(name)+"</b> è nei download. Ora puoi mandarlo al tuo tutor o all’altro dispositivo.</p>",[{t:"OK",v:0,cls:"primary"}]);
+  ask("File salvato","<p>Il file <b>"+esc(name)+"</b> è nei download. "+(tipo==="text/plain"?"Conservalo: è la copia dei dati che non si riescono a leggere.":"Ora puoi mandarlo al tuo tutor o all’altro dispositivo.")+"</p>",[{t:"OK",v:0,cls:"primary"}]);
 }
 function b64(s){var by=new TextEncoder().encode(s),bin="";for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin);}
 function unb64(s){var bin=atob(s),by=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder().decode(by);}
@@ -1676,9 +1678,11 @@ function importText(t){
     for(k in op.sl){var x=P.sl[k],y=op.sl[k];if(y&&(!x||(y.u||0)>(x.u||0)))P.sl[k]=y;}
   }
   /* Quello che non dipende dalla settimana: check-in, cassetta, settimane passate e i loro numeri */
-  function mergeRest(){mergeList(S.check,o.check); mergeCassa(o.cassa); mergeList(S.arch,o.arch); mergeList(S.storia,o.storia);}
+  /* Con «Sempre» qui, un segnaposto del file non cancella una settimana che qui ha ancora il testo */
+  function mergeArch(){var L=o.arch; if(S.archMesi===0)L=L.filter(function(c){return !(c.del&&findA(c.id));}); mergeList(S.arch,L);}
+  function mergeRest(){mergeList(S.check,o.check); mergeCassa(o.cassa); mergeArch(); mergeList(S.storia,o.storia);}
   function merge(){mergeWeek(S); mergeRest(); done();}
-  function done(){ensureInizio();durata();pruneArch();saveNow();DiaryCard.reset();route();var av=document.querySelector(".avviso-nuovo");if(av)av.remove();ask("Dati caricati","<p>Le schede sono aggiornate. Puoi continuare a compilare da qui.</p>",[{t:"OK",v:0,cls:"primary"}]);}
+  function done(){ensureInizio();durata();pruneArch();saveNow();DiaryCard.reset();route();var av=document.querySelector(".avviso-nuovo:not(.avviso-dati)");if(av)av.remove();ask("Dati caricati","<p>Le schede sono aggiornate. Puoi continuare a compilare da qui.</p>",[{t:"OK",v:0,cls:"primary"}]);}
   /* Per quanto tenere le settimane passate: caricando non si accorcia mai (0 = sempre). Se il file non lo dice
      (vecchio Diario GET) e con la durata di qui si cancellerebbe qualcosa, si tiene tutto. */
   function durata(){
@@ -1696,7 +1700,7 @@ function importText(t){
     ask("Settimana diversa","<p>I dati che stai caricando sono di un’altra settimana"+(parseD(o.inizio)?" (iniziata il "+dd(parseD(o.inizio))+")":"")+". Vuoi sostituire le schede di questo dispositivo o unirle?</p>",
       [{t:"Sostituisci",v:"s",cls:"danger"},{t:"Unisci",v:"u"},{t:"Annulla",v:0}]).then(function(v){
         if(v==="s"){var mine=S;S={app:"diarioget",ver:1,wk:o.wk,nome:o.nome||"",inizio:o.inizio||"",f:o.f,crisi:o.crisi,pian:o.pian||blankPian(),check:mine.check,cassa:o.cassa||mine.cassa,arch:mine.arch,storia:mine.storia,archMesi:mine.archMesi};
-          mergeList(S.check,o.check);mergeList(S.arch,o.arch);mergeList(S.storia,o.storia);done();}
+          mergeList(S.check,o.check);mergeArch();mergeList(S.storia,o.storia);done();}
         else if(v==="u")merge();
       });
     return;
@@ -4234,6 +4238,32 @@ try{localStorage.setItem(SK+".test","1");localStorage.removeItem(SK+".test");}ca
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 DiaryCard.init({S:function(){return S;},save:function(){save();},setBrand:setBrand,printWeek:printWeek,newWeek:newWeek});
 route();
+/* ---------- Dati salvati illeggibili: l'avviso resta, anche ai riavvii, finché non si tocca «Ho capito» ---------- */
+(function(){
+  var VISTO=SK+".illeggibile.visto", serve=grezzo!==null;
+  try{if(serve)localStorage.removeItem(VISTO); else serve=localStorage.getItem(COPIA)!==null&&localStorage.getItem(VISTO)===null;}catch(e){}
+  var top=document.querySelector("header.top");
+  if(!serve||!top)return;
+  function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function bottone(cls,txt){var b=el("button",cls,txt);b.type="button";return b;}
+  var box=el("section","avviso-nuovo avviso-dati"), w=el("div","wrap"), az=el("div","avviso-azioni");
+  box.setAttribute("aria-label","Dati salvati illeggibili"); box.setAttribute("role","status");
+  /* grezzo c'è solo all'avvio in cui i dati si rompono; dopo, resta la copia (che può essere di una volta precedente) */
+  w.appendChild(el("p","avviso-titolo",grezzo===null?"C’è una copia di dati che non si leggevano":"Il diario salvato qui non si riesce a leggere"));
+  w.appendChild(el("p","avviso-testo",grezzo===null
+    ?"Tempo fa Lunario ha trovato su questo dispositivo dei dati che non riusciva a leggere e ne ha tenuto una copia. Se nel diario ti manca qualcosa, salva la copia in un file, oppure carica i tuoi dati da Menu → «Esporta o carica i dati»."
+    :protetto
+    ?"Lunario non è riuscito a farne una copia. Prima di scrivere qualcosa, tocca «Salva la copia in un file»: quello che scrivi prende il posto dei dati di prima."
+    :"Lunario ne ha tenuto una copia su questo dispositivo ed è ripartito da un diario vuoto. Se hai un file con i tuoi dati, caricalo da Menu → «Esporta o carica i dati»."));
+  var salva=bottone("tbtn primary","Salva la copia in un file"), capito=bottone("tbtn","Ho capito");
+  salva.addEventListener("click",function(){
+    var txt=grezzo; if(txt===null){try{txt=localStorage.getItem(COPIA);}catch(e){}}
+    if(txt!==null)consegna(txt,"lunario-copia-illeggibile.txt","text/plain");
+  });
+  capito.addEventListener("click",function(){try{localStorage.setItem(VISTO,"1");}catch(e){} box.remove();});
+  az.appendChild(salva); az.appendChild(capito); w.appendChild(az); box.appendChild(w);
+  top.parentNode.insertBefore(box,top.nextSibling);
+})();
 })();
 </script>
 <script>
