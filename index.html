@@ -68,10 +68,7 @@
 :root[data-theme="dark"] #cielo{background-image:url(img/cielo-notte.webp)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #cielo{background-image:url(img/cielo-notte.webp)}}
 .brand .luna{display:inline-block;width:20px;height:20px;vertical-align:-3px;margin-right:7px}
-.marea-l{margin:10px 0 0;font-size:15px}
-.marea-l a{color:var(--accent);font-weight:600}
-.marea-n{margin:4px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
-@media print{#cielo,.marea-l,.marea-n{display:none!important}}
+@media print{#cielo{display:none!important}}
 *{box-sizing:border-box}
 :where(a:not(.page *)){color:var(--accent)}   /* mai il blu del browser; i fogli da stampare restano com'erano */
 html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
@@ -133,7 +130,7 @@ body.compact .brand small{opacity:0;max-height:0}
 }
 @media (max-width:759px) and (prefers-reduced-motion:reduce){.top,.tabbar{transition:none}}
 /* Pulsanti: un piccolo riscontro visivo al tocco, al posto dell'effetto del mouse */
-@media (hover:none){.tbtn:active,.opt:active,.tabbar button:active,.chip:active,.day:active,.pday:active{opacity:.7}}
+@media (hover:none){.tbtn:active,.opt:active,.tabbar button:active,.chip:active,.day:active{opacity:.7}}
 .top .wrap.views{min-height:0;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
 .views::-webkit-scrollbar{display:none}
 .views button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 16px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px;color:var(--muted)}
@@ -157,7 +154,7 @@ details.setup[open]>summary .chev{transform:rotate(180deg)}
 details.setup>summary .sub{font-weight:400;color:var(--muted);font-size:14px}
 .field{margin:0 0 16px}
 .field>label,.field>.lab{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
-input[type=text],input[type=tel],input[type=date],input[type=time],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+input[type=text],input[type=tel],input[type=password],input[type=date],input[type=time],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
 input[type=date],input[type=time]{min-height:44px;-webkit-appearance:none;appearance:none}
 textarea{min-height:110px;resize:vertical}
 input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
@@ -228,32 +225,13 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 
 
 /* Pianificazione */
 .intro{color:var(--muted);font-size:15.5px;line-height:1.5;margin:16px 2px 4px}
-.pdays{display:flex;gap:6px;margin:18px 0 8px}
-.pday{flex:1 1 0;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 4px 6px;text-align:center;cursor:pointer;touch-action:manipulation}
-.pday b{display:block;font-size:15px}
-.pday span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pday i{display:block;margin:5px auto 0;width:26px;height:5px;border-radius:3px;background:var(--line)}
-.pday i.part{background:linear-gradient(90deg,var(--accent) 50%,var(--line) 50%)}
-.pday i.full{background:var(--accent)}
-.pday[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.pday[aria-current="true"] span{color:inherit;opacity:.85}
-.pday[aria-current="true"] i,.pday[aria-current="true"] i.part,.pday[aria-current="true"] i.full{background:color-mix(in srgb,var(--accent-ink) 55%,transparent)}
 .seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;margin:10px 0 4px}
 .seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:8px 6px;min-height:44px;cursor:pointer;font-weight:600;color:var(--muted);touch-action:manipulation}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.seg button.has::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
-.pslot h2{margin:16px 0 4px;font-family:var(--serif);font-size:24px;font-weight:600}
 .flab{display:block;font-weight:650;margin:18px 0 4px;font-size:16px}
 .flab em{font-style:normal;color:var(--muted);font-weight:500;font-size:13.5px}
 .fh{color:var(--muted);font-size:14.5px;line-height:1.45;margin:0 0 8px}
 textarea.s{min-height:70px}
-.yn{display:flex;gap:8px;margin-top:4px}
-.yn button{flex:0 0 auto;min-width:84px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:650;font-size:16px;touch-action:manipulation}
-.yn button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
-.yn button[data-v="no"][aria-pressed="true"]{background:var(--zero);color:#fff}
-.obj{display:grid;gap:8px}
-.obj label{display:flex;gap:8px;align-items:center;font-size:14.5px;color:var(--muted)}
-.obj label b{flex:none;width:58px;color:var(--ink);font-weight:650}
 .note{background:var(--sand-bg);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.45;margin:12px 0 0}
 
 /* Check-in */
@@ -691,9 +669,6 @@ details.more-n[open] summary{margin-bottom:0}
 .svok{display:inline-block;margin-top:8px;color:var(--teal);font-size:14px;font-weight:600}
 .endweek{background:var(--surface2);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:0 0 12px}
 .endweek[hidden]{display:none}
-.prevro{color:var(--muted);font-style:italic}
-.prevro .ro{color:var(--muted)}
-.prevpian{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
 .page+.page{break-before:page;page-break-before:always}
 .page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #pdfBox{position:fixed;left:-10000px;top:0;width:281mm;background:#fff}
@@ -751,7 +726,6 @@ details.more-n[open] summary{margin-bottom:0}
   <nav class="wrap views" aria-label="Sezioni">
     <button type="button" data-view="diary">Diary card</button>
     <button type="button" data-view="crisi">Scheda Crisi</button>
-    <button type="button" data-view="pian">Pianificazione</button>
     <button type="button" data-view="check">Check-in</button>
     <button type="button" data-view="cassetta">Cassetta</button>
     <button type="button" data-view="guida">Guida</button>
@@ -763,7 +737,6 @@ details.more-n[open] summary{margin-bottom:0}
 <nav class="tabbar" aria-label="Sezioni">
   <button type="button" data-view="diary"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span>Diary card</span></button>
   <button type="button" data-view="crisi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></i><span>Crisi</span></button>
-  <button type="button" data-view="pian"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/></svg></i><span>Piano</span></button>
   <button type="button" data-view="check"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></i><span>Check-in</span></button>
   <button type="button" data-view="cassetta"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></i><span>Cassetta</span></button>
   <button type="button" data-view="guida"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg></i><span>Guida</span></button>
@@ -1317,7 +1290,6 @@ function missing(c){var m=[];if(!c.tipo)m.push("tipo");if(!(c.es||"").trim())m.p
 function parseD(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
 /* La settimana va da venerdì a giovedì: il venerdì uguale o precedente a una data */
 function venerdiDi(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()-5+7)%7));return x;}
-function shortD(d){return GG[d.getDay()].toLowerCase()+" "+d.getDate()+"/"+(d.getMonth()+1);}
 function weekTxt(b){if(!b)return "";var e=new Date(b);e.setDate(b.getDate()+6);return "Settimana da "+GGL[b.getDay()].toLowerCase()+" "+dd(b)+" a "+GGL[e.getDay()].toLowerCase()+" "+dd(e);}
 /* Primo uso (o dati senza data): la settimana parte dal venerdì più recente */
 function ensureInizio(){if(S&&!parseD(S.inizio)){S.inizio=fmtISO(venerdiDi(new Date()));if(!protetto)saveNow();}}
@@ -1546,6 +1518,7 @@ document.getElementById("btnMenu").onclick=function(){
     '<button class="tbtn" id="m_tr">⇄ Esporta o carica i dati</button>'+
     '<button class="tbtn" id="m_new">↻ Nuova settimana</button>'+
     '<button class="tbtn" id="m_sto">↗ Il mio andamento e le settimane passate</button>'+
+    (pianSalvate().length?'<button class="tbtn" id="m_pian">☰ Le tue pianificazioni</button>':'')+
     '<button class="tbtn" id="m_prom">◔ Promemoria</button>'+
     '<button class="tbtn" id="m_help">? Come si usa</button>'+
     (document.getElementById("btnPrint").hidden?'':'<button class="tbtn" id="m_pdf">⎙ Crea il PDF di questa sezione</button>')+
@@ -1559,6 +1532,8 @@ document.getElementById("btnMenu").onclick=function(){
   document.getElementById("m_week").onclick=function(){setTimeout(printWeek,0);};
   document.getElementById("m_new").onclick=newWeek;
   document.getElementById("m_sto").onclick=function(){closeModal();location.hash="#storia";};
+  var mpian=document.getElementById("m_pian");
+  if(mpian)mpian.onclick=function(){closeModal();location.hash="#pian";window.scrollTo(0,0);};
   document.getElementById("m_prom").onclick=function(){showPromemoria();};
   document.getElementById("m_help").onclick=showHelp;
   var mpdf=document.getElementById("m_pdf");
@@ -1580,10 +1555,10 @@ function showHelp(){
   '<li>Nel momento difficile tocca <b>Sto male adesso</b>: trovi tutto in ordine, un passo alla volta.</li>'+
   '<li>Gli esercizi di respiro hanno un timer. Per non far spegnere lo schermo, dove il telefono lo permette, la pagina lo tiene acceso finché l’esercizio è in corso.</li>'+
   '<li>La cassetta e i check-in restano anche quando cominci una nuova settimana.</li>'+
-  '<li>Nella Pianificazione, sotto ogni strategia c’è <b>Salva nella cassetta</b>: la strategia resta tra le tue anche dopo la fine della settimana.</li></ul>'+
-  '<h4>Nuova settimana e Il mio andamento</h4><ul><li><b>Menu → Nuova settimana</b> chiude la settimana: diary card, crisi e pianificazione passano tra le <b>settimane passate</b>, da rileggere, e la nuova settimana parte vuota.</li>'+
+  '<li>Nelle pianificazioni già scritte, sotto ogni strategia c’è <b>Salva nella cassetta</b>: la strategia resta tra le tue anche dopo la fine della settimana.</li></ul>'+
+  '<h4>Nuova settimana e Il mio andamento</h4><ul><li><b>Menu → Nuova settimana</b> chiude la settimana: diary card, crisi e le pianificazioni già scritte passano tra le <b>settimane passate</b>, da rileggere, e la nuova settimana parte vuota.</li>'+
   '<li>In <b>Menu → Il mio andamento</b> vedi i grafici delle settimane, apri quelle passate e scegli per quanto tempo tenerle su questo dispositivo. I numeri restano sempre.</li>'+
-  '<li>Nella Pianificazione, in <b>Com’è andata la volta scorsa?</b>, ritrovi la pianificazione della settimana prima.</li></ul>'+
+  '<li>Le situazioni difficili ora si preparano in <a href="https://marea.150796.xyz/" target="_blank" rel="noopener">Marea</a>. Quello che avevi già scritto lo rileggi in <a href="#pian" data-close>Le tue pianificazioni</a>, e da lì puoi portarlo in Marea.</li></ul>'+
   '<h4>Prima della seduta o del gruppo</h4><ul><li><b>PDF</b> (su telefono in <b>Menu → Crea il PDF di questa sezione</b>, su computer in alto): crea il foglio della sezione che hai aperta, da stampare o salvare in PDF. Su iPhone, nella finestra di stampa allarga l’anteprima con due dita, poi <b>Condividi</b> e <b>Salva su File</b>. Se il foglio esce in verticale, imposta <b>Orizzontale</b>.</li>'+
   '<li><b>PDF di un periodo</b> (Menu o Il mio andamento): mette in un solo PDF le schede di più settimane, per esempio dell’ultimo mese.</li>'+
   '<li><b>Menu → Esporta o carica i dati → Invia i dati</b>: crea un solo file con tutto (diary card, crisi, pianificazione, check-in, cassetta e settimane passate) da mandare al tutor. Fallo <b>ogni settimana, prima di «Nuova settimana»</b>.</li></ul>'+
@@ -1621,17 +1596,17 @@ function exportJSON(){
 }
 function exportData(){consegna(exportJSON(),fileName(),"application/json");}
 /* Un file all'utente: dal menu Condividi dove c'è (iPhone), altrimenti scaricato */
-function consegna(txt,name,tipo){
+function consegna(txt,name,tipo,opz){
   var file=null; try{file=new File([txt],name,{type:tipo});}catch(e){}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-    navigator.share({files:[file],title:"Dati Lunario"}).catch(function(e){if(e&&e.name!=="AbortError")download(txt,name,tipo);});
-  }else download(txt,name,tipo);
+    navigator.share({files:[file],title:(opz&&opz.titolo)||"Dati Lunario"}).catch(function(e){if(e&&e.name!=="AbortError")download(txt,name,tipo,opz);});
+  }else download(txt,name,tipo,opz);
 }
-function download(txt,name,tipo){
+function download(txt,name,tipo,opz){
   var url=URL.createObjectURL(new Blob([txt],{type:tipo}));
   var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},4000);
-  ask("File salvato","<p>Il file <b>"+esc(name)+"</b> è nei download. "+(tipo==="text/plain"?"Conservalo: è la copia dei dati che non si riescono a leggere.":"Ora puoi mandarlo al tuo tutor o all’altro dispositivo.")+"</p>",[{t:"OK",v:0,cls:"primary"}]);
+  ask("File salvato","<p>Il file <b>"+esc(name)+"</b> è nei download. "+(opz&&opz.nota?opz.nota:tipo==="text/plain"?"Conservalo: è la copia dei dati che non si riescono a leggere.":"Ora puoi mandarlo al tuo tutor o all’altro dispositivo.")+"</p>",[{t:"OK",v:0,cls:"primary"}]);
 }
 function b64(s){var by=new TextEncoder().encode(s),bin="";for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin);}
 function unb64(s){var bin=atob(s),by=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder().decode(by);}
@@ -1686,16 +1661,19 @@ function importText(t){
     mergeList(T.crisi,o.crisi);
     for(var k in o.f){var a=T.f[k],b=o.f[k];if(b&&(!a||(b.t||0)>(a.t||0)))T.f[k]=b;}
     if(!T.nome&&o.nome)T.nome=o.nome; if(!T.inizio&&o.inizio)T.inizio=o.inizio;
-    var op=o.pian||blankPian(), P=T.pian||(T.pian=blankPian());
+    var op=o.pian||blankPian(), P=T.pian;
+    if(!P||typeof P!=="object")P=T.pian=blankPian();
+    if(!P.sl||typeof P.sl!=="object")P.sl={};
     if(!P.rev&&op.rev)P.rev=op.rev; if(!P.g3&&op.g3)P.g3=op.g3;
     for(k in op.sl){var x=P.sl[k],y=op.sl[k];if(y&&(!x||(y.u||0)>(x.u||0)))P.sl[k]=y;}
   }
   /* Quello che non dipende dalla settimana: check-in, cassetta, settimane passate e i loro numeri */
-  /* Con «Sempre» qui, un segnaposto del file non cancella una settimana che qui ha ancora il testo */
-  function mergeArch(){var L=o.arch; if(S.archMesi===0)L=L.filter(function(c){return !(c.del&&findA(c.id));}); mergeList(S.arch,L);}
+  /* Vince la durata di qui: un segnaposto del file non cancella mai una settimana che qui ha ancora il testo.
+     La scadenza la applica solo pruneArch, con la durata di questo dispositivo. */
+  function mergeArch(){mergeList(S.arch,o.arch.filter(function(c){return !(c.del&&findA(c.id));}));}
   function mergeRest(){mergeList(S.check,o.check); mergeCassa(o.cassa); mergeArch(); mergeList(S.storia,o.storia);}
   function merge(){mergeWeek(S); mergeRest(); done();}
-  function done(){ensureInizio();durata();pruneArch();saveNow();DiaryCard.reset();route();var av=document.querySelector(".avviso-nuovo:not(.avviso-dati)");if(av)av.remove();ask("Dati caricati","<p>Le schede sono aggiornate. Puoi continuare a compilare da qui.</p>",[{t:"OK",v:0,cls:"primary"}]);}
+  function done(){ensureInizio();durata();pruneArch();saveNow();DiaryCard.reset();route();var av=document.querySelector(".avviso-nuovo:not(.avviso-dati)");if(av)av.remove();avvisoPian();ask("Dati caricati","<p>Le schede sono aggiornate. Puoi continuare a compilare da qui.</p>",[{t:"OK",v:0,cls:"primary"}]);}
   /* Per quanto tenere le settimane passate: caricando non si accorcia mai (0 = sempre). Se il file non lo dice
      (vecchio Diario GET) e con la durata di qui si cancellerebbe qualcosa, si tiene tutto. */
   function durata(){
@@ -1732,7 +1710,7 @@ function nextStart(b){
   return n;
 }
 function newWeek(){
-  ask("Nuova settimana","<p>La settimana che chiudi passa tra le <b>settimane passate</b>: potrai rileggerla su questo dispositivo "+keepText(S.archMesi)+". I numeri restano sempre in <b>Il mio andamento</b>.</p><p>Si svuotano: giorni, strategie, crisi, pianificazione, check-in.<br>Restano: il tuo nome, i nomi delle condotte, la cassetta.</p><p>La nuova settimana va da venerdì a giovedì. Hai già esportato i dati per il tutor?</p>",
+  ask("Nuova settimana","<p>La settimana che chiudi passa tra le <b>settimane passate</b>: potrai rileggerla su questo dispositivo "+keepText(S.archMesi)+". I numeri restano sempre in <b>Il mio andamento</b>.</p><p>Si svuotano: giorni, strategie, crisi"+(pianHas(S.pian)?", pianificazione":"")+", check-in.<br>Restano: il tuo nome, i nomi delle condotte, la cassetta.</p><p>La nuova settimana va da venerdì a giovedì. Hai già esportato i dati per il tutor?</p>",
    [{t:"Prima esporto i dati",v:"exp",cls:"primary"},{t:"Sì, nuova settimana",v:"go"},{t:"Annulla",v:0}]).then(function(v){
     if(v==="exp"){exportData();return;}
     if(v!=="go")return;
@@ -1751,9 +1729,12 @@ function newWeek(){
 function findA(id){for(var i=0;i<S.arch.length;i++)if(S.arch[i].id===id&&!S.arch[i].del)return S.arch[i];return null;}
 function byStart(a,b){return (a.inizio||"").localeCompare(b.inizio||"")||(a.t||a.u||0)-(b.t||b.u||0);}
 function archLive(){return S.arch.filter(function(a){return !a.del;}).sort(byStart);}
+/* La revisione «volta scorsa», sempre come testo anche se il dato manca o non è una stringa */
+function pianRev(P){return P&&P.rev!=null?String(P.rev):"";}
 function pianHas(P){
-  if(!P)return false; if((P.rev||"").trim())return true;
-  for(var k in P.sl){var x=P.sl[k];if(x.pb||["att","dif","emo","cons","obB","obM","obL","strat"].some(function(f){return (x[f]||"").trim();}))return true;}
+  if(!P)return false; if(pianRev(P).trim())return true;
+  var sl=P.sl||{};
+  for(var k in sl){var x=sl[k];if(x&&typeof x==="object"&&(x.pb||["att","dif","emo","cons","obB","obM","obL","strat"].some(function(f){return String(x[f]==null?"":x[f]).trim();})))return true;}
   return false;
 }
 function wkHas(W){
@@ -1787,8 +1768,6 @@ function pruneArch(m,dry){
   return n;
 }
 function toTomb(a){for(var k in a)if(k!=="id"&&k!=="inizio")delete a[k];a.del=true;a.u=Date.now();}
-/* La settimana chiusa più recente prima di quella in corso: serve alla revisione della Pianificazione */
-function prevWeek(){var L=archLive().filter(function(a){return a.id!==S.wk&&(!S.inizio||!a.inizio||a.inizio<S.inizio);});return L[L.length-1]||null;}
 /* Usa le funzioni delle schede (stampa, date) su una settimana passata, senza toccare quella in corso */
 function withWeek(W,fn){
   var keep=S; S=Object.assign({},keep,{wk:W.id,nome:W.nome||keep.nome,inizio:W.inizio||"",f:W.f||{},crisi:W.crisi||[],pian:W.pian||blankPian()});
@@ -1911,7 +1890,7 @@ function renderStoria(id){
   else h+=chartCrisi(L)+chartInt(L)+chartCond(L)+chartEmo(L);
   var past=S.storia.filter(function(x){return x.id!==S.wk;}).sort(byStart).reverse();
   h+='<div class="lhead"><h2>Le settimane passate</h2><button type="button" class="tbtn" data-periodo>⎙ PDF di un periodo</button></div>';
-  if(!past.length)h+='<div class="empty">Nessuna settimana chiusa. Quando tocchi <b>Menu → Nuova settimana</b>, la diary card, le crisi e la pianificazione finiscono qui e puoi rileggerle.</div>';
+  if(!past.length)h+='<div class="empty">Nessuna settimana chiusa. Quando tocchi <b>Menu → Nuova settimana</b>, la diary card e le crisi finiscono qui e puoi rileggerle.</div>';
   past.forEach(function(x){
     var a=findA(x.id), n=x.n||{CA:0,CE:0,CS:0};
     var info=(x.tot?"Crisi: "+[n.CA?n.CA+" agite":"",n.CE?n.CE+" emotive":"",n.CS?n.CS+" sventate":""].filter(Boolean).join(", "):"Nessuna crisi annotata")+" · diary card "+((x.dc&&x.dc.fasce)||0)+" su 14";
@@ -1933,27 +1912,25 @@ function roCrisis(c){
     r("Evento scatenante",nl(c.es))+r("Interpretazione",nl(c.ie))+r("Comportamento",nl(c.c))+
     r("Emozione prima",c.ep?esc(c.ep)+(c.ip!=null?" · "+c.ip+"/5":""):"")+r("Emozione dopo",c.ed?esc(c.ed)+(c.dp!=null?" · "+c.dp+"/5":""):"")+r("Fattori di vulnerabilità",fv)+'</div>';
 }
-/* La pianificazione di una settimana passata, da leggere; ogni strategia si può salvare nella cassetta */
+/* Una pianificazione già scritta, tutta da leggere; ogni strategia si può salvare nella cassetta */
 function pianRO(W){
   return withWeek(W,function(){
     var h='';
+    function riga(l,v){return (v||"").trim()?'<div class="lb">'+l+'</div><p>'+nl(v)+'</p>':"";}
     PDAYS.forEach(function(d){PSLOTS.forEach(function(s){
-      var x=peek(d[0],s[0]); if(!(x.att||"").trim()&&x.pb!=="si")return;
-      var dt=pDate(d[0]), ob=[["Breve",x.obB],["Medio",x.obM],["Lungo",x.obL]].filter(function(o){return (o[1]||"").trim();}).map(function(o){return "<b>"+o[0]+":</b> "+esc(o[1]);}).join("<br>");
-      h+='<h4>'+(d[0]==="g3"?"Giorno a scelta":d[1])+(dt?" "+dd(dt):"")+' · '+s[1].toLowerCase()+'</h4>';
-      if((x.att||"").trim())h+='<p>'+nl(x.att)+'</p>';
-      if(x.pb==="si"){
-        if((x.dif||"").trim())h+='<div class="lb">Situazione problematica</div><p>'+nl(x.dif)+'</p>';
-        if(ob)h+='<div class="lb">Obiettivi</div><p>'+ob+'</p>';
-        if((x.strat||"").trim())h+='<div class="lb">Strategie</div><p>'+nl(x.strat)+'</p>'+saveBtn(x.strat);
-      }
+      var x=peek(d[0],s[0]), ob=[["Breve",x.obB],["Medio",x.obM],["Lungo",x.obL]].filter(function(o){return (o[1]||"").trim();}).map(function(o){return "<b>"+o[0]+":</b> "+esc(o[1]);}).join("<br>");
+      var corpo=riga("Attività",x.att)+(x.pb?'<div class="lb">Situazione difficile prevista?</div><p>'+(x.pb==="si"?"Sì":"No")+'</p>':"")+
+        riga("Situazione problematica",x.dif)+riga("Emozione",x.emo)+riga("Conseguenze",x.cons)+(ob?'<div class="lb">Obiettivi</div><p>'+ob+'</p>':"")+
+        ((x.strat||"").trim()?riga("Strategie",x.strat)+saveBtn(x.strat):"");
+      var dt=pDate(d[0]);
+      if(corpo)h+='<h4>'+(d[0]==="g3"?"Giorno a scelta":d[1])+(dt?" "+dd(dt):"")+' · '+s[1].toLowerCase()+'</h4>'+corpo;
     });});
     return h;
   });
 }
 function renderWeek(W){
   var dc=weekSum(W).dc, h='<div class="wtop"><a href="#storia">← Il mio andamento</a></div><section class="wsec"><h2>'+wkLabel(W.inizio)+'</h2>'+
-    '<p class="hint">Una settimana passata, da rileggere: non si può più modificare. Con <b>PDF</b> in alto rivedi i fogli completi della diary card, della Scheda Crisi e della Pianificazione.</p></section>';
+    '<p class="hint">Una settimana passata, da rileggere: non si può più modificare. Con <b>PDF</b> in alto rivedi i fogli completi '+(pianHas(W.pian)?'della diary card, della Scheda Crisi e della Pianificazione':'della diary card e della Scheda Crisi')+'.</p></section>';
   h+='<div class="card pad ro"><h3 style="margin:0 0 4px;font-size:17px">Diary card</h3><p>Compilata in '+dc.fasce+' fasce su 14.</p>';
   [["Gesti autolesivi",dc.aut]].concat((dc.cond||[]).map(function(c){return [c.n,c];})).forEach(function(r){
     h+='<p><b>'+esc(r[0])+':</b> '+(r[1].a?"azione "+r[1].a+(r[1].a===1?" volta":" volte"):"nessuna azione")+(r[1].i!=null?" · intenzione media "+num(r[1].i):"")+'</p>';
@@ -1967,8 +1944,8 @@ function renderWeek(W){
   h+='<div class="lhead"><h2>Le crisi</h2></div>'+(cs.length?cs.map(roCrisis).join(""):'<div class="empty">Nessuna crisi annotata in questa settimana.</div>');
   var P=W.pian||blankPian(), pr=pianRO(W);
   h+='<div class="lhead"><h2>La pianificazione</h2></div>';
-  if(!pr&&!(P.rev||"").trim())h+='<div class="empty">Nessuna pianificazione in questa settimana.</div>';
-  else h+='<div class="card pad ro">'+((P.rev||"").trim()?'<div class="lb">Com’era andata la volta prima</div><p>'+nl(P.rev)+'</p>':"")+pr+'</div>';
+  if(!pr&&!pianRev(P).trim())h+='<div class="empty">Nessuna pianificazione in questa settimana.</div>';
+  else h+='<div class="card pad ro">'+(pianRev(P).trim()?'<div class="lb">Com’era andata la volta prima</div><p>'+nl(pianRev(P))+'</p>':"")+pr+'</div>';
   h+='<button type="button" class="danger-link" data-wdel="'+W.id+'">Cancella questa settimana dal dispositivo</button>';
   document.getElementById("sbox").innerHTML=h;
   setBrand("Settimana passata",W.inizio?"dal "+dd(parseD(W.inizio)):"");
@@ -2007,7 +1984,7 @@ document.addEventListener("click",function(ev){
   }
   if((b=ev.target.closest("[data-wdel]"))){
     var id=b.dataset.wdel;
-    ask("Cancellare questa settimana?","<p>La diary card, le crisi e la pianificazione di questa settimana verranno cancellate da questo dispositivo. I numeri restano in Il mio andamento.</p>",[{t:"Cancella",v:1,cls:"danger"},{t:"Annulla",v:0}]).then(function(v){
+    ask("Cancellare questa settimana?","<p>La diary card, le crisi"+(findA(id)&&pianHas(findA(id).pian)?" e la pianificazione":"")+" di questa settimana verranno cancellate da questo dispositivo. I numeri restano in Il mio andamento.</p>",[{t:"Cancella",v:1,cls:"danger"},{t:"Annulla",v:0}]).then(function(v){
       if(!v)return; var a=findA(id); if(a){toTomb(a);saveNow();} location.hash="#storia";
     });
   }
@@ -2061,7 +2038,7 @@ function countText(list){
   return list.length+" in tutto · CA "+n.CA+" · CE "+n.CE+" · CS "+n.CS;
 }
 /* In una settimana passata il PDF ha tutti e tre i fogli di quella settimana */
-function weekPrint(){return withWeek(cur.w,function(){return DiaryCard.buildPrint(colorPrint)+buildPrint()+buildPian();});}
+function weekPrint(){return withWeek(cur.w,function(){return DiaryCard.buildPrint(colorPrint)+buildPrint()+(pianHas(S.pian)?buildPian():"");});}
 /* PDF di un periodo: più settimane in un solo PDF. printFn (e printNameFn) restano finché l’anteprima è aperta: il selettore dei colori e la stampa rigenerano l’HTML da lì */
 var printFn=null,printNameFn=null;
 var perSt={p:"1m",dal:"",al:"",dc:true,cr:true,pi:true,cur:true};
@@ -2082,7 +2059,7 @@ function periodoSel(st,today){
 }
 function periodoHTML(sel,st){
   return sel.map(function(x){
-    function f(){return (st.dc?DiaryCard.buildPrint(colorPrint):"")+(st.cr?buildPrint():"")+(st.pi?buildPian():"");}
+    function f(){return (st.dc?DiaryCard.buildPrint(colorPrint):"")+(st.cr?buildPrint():"")+(st.pi&&pianHas(S.pian)?buildPian():"");}
     return x.cur?f():withWeek(x.W,f);
   }).join("");
 }
@@ -2104,13 +2081,15 @@ function openPeriodo(){
       '<div class="field" style="flex:1;min-width:140px;margin:0"><label for="per_dal">Dal</label><input type="date" id="per_dal" value="'+esc(st.dal)+'"></div>'+
       '<div class="field" style="flex:1;min-width:140px;margin:0"><label for="per_al">Al</label><input type="date" id="per_al" value="'+esc(st.al)+'"></div></div>'+
     '<p class="fh" style="margin:8px 0 12px;font-size:13px;color:var(--muted)">Ci sono le settimane ancora tenute su questo dispositivo (le scegli in Il mio andamento).</p>'+
-    '<div class="lab">Quali fogli</div>'+chk("dc","Diary card")+chk("cr","Scheda Crisi")+chk("pi","Pianificazione")+
+    '<div class="lab">Quali fogli</div>'+chk("dc","Diary card")+chk("cr","Scheda Crisi")+'<div id="per_pi">'+chk("pi","Pianificazione")+'</div>'+
     '<div class="lab" style="margin-top:6px">Settimana in corso</div>'+chk("cur","Includi la settimana in corso")+
     '<p id="per_info" role="status" style="margin:10px 0;font-weight:600"></p>'+
     '<div class="acts"><button class="tbtn primary" id="per_go">Anteprima</button><button class="tbtn" data-close>Chiudi</button></div>');
   function upd(){
     var sel=periodoSel(st,new Date()),info=document.getElementById("per_info"),go=document.getElementById("per_go");
-    var noSheet=!(st.dc||st.cr||st.pi);
+    var conPian=sel.some(function(x){return pianHas(x.W.pian);});
+    document.getElementById("per_pi").hidden=!conPian;
+    var noSheet=!(st.dc||st.cr||(st.pi&&conPian));
     info.textContent=sel.length?periodoInfo(sel):"Nessuna settimana in questo periodo.";
     if(sel.length&&noSheet)info.textContent+=" · Spunta almeno un foglio.";
     go.disabled=!sel.length||noSheet;
@@ -2241,110 +2220,157 @@ window.addEventListener("afterprint",function(){printFn=null;printNameFn=null;})
 /* ---------- Pianificazione del weekend (libro GET, pag. 154-178) ---------- */
 var PDAYS=[["sab","Sabato"],["dom","Domenica"],["g3","Giorno a scelta"]];
 var PSLOTS=[["m","Mattina"],["p","Pomeriggio"],["s","Sera"]];
-var pcur={d:"sab",s:"m"};
 /* Sabato e domenica della settimana iniziata in "La mia settimana" */
 function pDate(d){
   if(d==="g3")return parseD(S.pian.g3);
   var b=parseD(S.inizio); if(!b)return null;
   var x=new Date(b); x.setDate(b.getDate()+((6-b.getDay()+7)%7)+(d==="dom"?1:0)); return x;
 }
-function slot(d,s){var k=d+"."+s;return S.pian.sl[k]||(S.pian.sl[k]={att:"",pb:"",dif:"",emo:"",cons:"",obB:"",obM:"",obL:"",strat:"",u:0});}
-function peek(d,s){return S.pian.sl[d+"."+s]||{};}
-function slotFilled(d,s){var x=peek(d,s);return !!((x.att||"").trim()||x.pb);}
-function pfield(k,label,hint,ph,val,short){
-  return '<label class="flab" for="pf_'+k+'">'+label+'</label>'+(hint?'<p class="fh">'+hint+'</p>':'')+
-    '<textarea id="pf_'+k+'" class="'+(short?'s':'')+'" data-ps="'+k+'" placeholder="'+esc(ph)+'">'+esc(val)+'</textarea>';
+function peek(d,s){
+  var x=((S.pian||{}).sl||{})[d+"."+s], o={};
+  if(!x||typeof x!=="object")return o;
+  ["att","pb","dif","emo","cons","obB","obM","obL","strat"].forEach(function(k){o[k]=x[k]==null?"":String(x[k]);});
+  o.u=+x.u||0; return o;
 }
+/* «per quanto resta»: con «Sempre» (0) non c'è scadenza da nominare */
+function perQuanto(){return S.archMesi?", per il tempo che hai scelto in Il mio andamento":"";}
+/* Le pianificazioni salvate qui: quella della settimana in corso, poi le settimane passate dalla più recente.
+   «doppia»: una passata con lo stesso id di quella in corso, che nel file per Marea ha bisogno di un nome suo. */
+function pianSalvate(){
+  var out=[], ora=pianHas(S.pian);
+  if(ora)out.push({W:S,cur:true});
+  archLive().reverse().forEach(function(a){if(pianHas(a.pian))out.push({W:a,cur:false,doppia:ora&&a.id===S.wk});});
+  return out;
+}
+/* La Pianificazione si compila in Marea: qui si rilegge quello che è già scritto e lo si porta là */
 function renderPian(){
-  var h='', P=S.pian;
-  h+='<p class="intro">Prepara le situazioni difficili del weekend e di un giorno a scelta. Per ogni momento scrivi cosa farai; se prevedi una difficoltà, rispondi anche alle altre domande. Porta la scheda al gruppo di Pianificazione.</p>';
-  /* Il gruppo comincia dalla revisione della pianificazione precedente (libro GET, cap. 3.2): qui c'è quella della settimana chiusa */
-  var pw=prevWeek(), pr=pw&&pianHas(pw.pian)?pianRO(pw):"";
-  h+='<details class="card setup"><summary><span>Com’è andata la volta scorsa? <span class="sub">'+(P.rev.trim()?'· scritto':'· facoltativo')+'</span></span>'+
-     '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>'+
-     '<div class="pad"><p class="fh">Se avevi pianificato qualcosa: è successo? Hai usato le strategie? Cosa ha funzionato e cosa no?</p><textarea data-pr="rev" aria-label="Com’è andata la volta scorsa">'+esc(P.rev)+'</textarea>'+
-     '</div></details>';
-  /* La pianificazione della settimana chiusa: chiusa di default, grigia, solo da leggere; non finisce nei PDF (buildPian stampa solo la settimana in corso) */
-  if(pr){var pd=parseD(pw.inizio);
-    h+='<details class="card setup prevwk"><summary><span>Rileggi la settimana scorsa'+(pd?' <span class="sub">('+shortD(pd)+' – '+shortD(new Date(pd.getFullYear(),pd.getMonth(),pd.getDate()+6))+')</span>':'')+'</span>'+
-       '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>'+
-       '<div class="pad prevro"><p class="fh" style="margin-top:0"><b>solo da leggere</b></p>'+pr+'<p class="fh" style="margin-top:10px">Le strategie che hanno funzionato, anche quelle trovate in gruppo, salvale nella cassetta: così restano anche quando la settimana si chiude.</p></div></details>';}
-  h+='<div class="pdays" role="group" aria-label="Giorno">';
-  PDAYS.forEach(function(d){
-    var dt=pDate(d[0]), n=PSLOTS.filter(function(s){return slotFilled(d[0],s[0]);}).length;
-    h+='<button type="button" class="pday" data-pday="'+d[0]+'" aria-current="'+(pcur.d===d[0])+'"><b>'+(d[0]==="g3"?"A scelta":d[1])+'</b><span>'+(dt?(d[0]==="g3"?GG[dt.getDay()]+" ":"")+dd(dt):(d[0]==="g3"?"scegli il giorno":"&nbsp;"))+'</span><i class="'+(n===3?"full":(n?"part":""))+'"></i></button>';
-  });
-  h+='</div>';
-  if(pcur.d==="g3")h+='<label class="flab" for="pf_g3">Quale giorno?</label><input type="date" id="pf_g3" data-pr="g3" value="'+esc(P.g3)+'">';
-  h+='<div class="seg" role="group" aria-label="Momento della giornata">';
-  PSLOTS.forEach(function(s){h+='<button type="button" data-pslot="'+s[0]+'" aria-pressed="'+(pcur.s===s[0])+'" class="'+(slotFilled(pcur.d,s[0])?'has':'')+'">'+s[1]+'</button>';});
-  h+='</div><div id="pslot">'+slotHTML()+'</div>';
-  var di=PDAYS.findIndex(function(d){return d[0]===pcur.d;}), si=PSLOTS.findIndex(function(s){return s[0]===pcur.s;});
-  var prev=si>0?[pcur.d,PSLOTS[si-1]]:(di>0?[PDAYS[di-1][0],PSLOTS[2]]:null);
-  var next=si<2?[pcur.d,PSLOTS[si+1]]:(di<2?[PDAYS[di+1][0],PSLOTS[0]]:null);
-  function lab(x){return (x[0]===pcur.d?"":(x[0]==="g3"?"A scelta":PDAYS.filter(function(d){return d[0]===x[0];})[0][1])+" · ")+x[1][1].toLowerCase();}
-  h+='<div class="wnav">'+(prev?'<button type="button" class="tbtn" data-pgo="'+prev[0]+'.'+prev[1][0]+'">← '+lab(prev)+'</button>':'<span style="flex:1"></span>')+
-     (next?'<button type="button" class="tbtn primary" data-pgo="'+next[0]+'.'+next[1][0]+'">'+lab(next)+' →</button>':'<button type="button" class="tbtn primary" data-act="print">PDF della scheda</button>')+'</div>';
-  h+='<div class="sendbox"><p>Prima del gruppo di Pianificazione: crea il PDF della scheda ed esporta i dati per il tuo tutor.</p><div class="row">'+
-     '<button type="button" class="tbtn primary" data-act="print">PDF della scheda</button>'+
-     '<button type="button" class="tbtn" data-act="export">Esporta dati (.json)</button></div></div>';
+  var L=pianSalvate(), h='<p class="intro">Le situazioni difficili ora si preparano in Marea, una domanda alla volta.</p>'+
+    '<p><a class="tbtn primary" id="pianApri" href="'+MAREA+'" target="_blank" rel="noopener">Apri Marea</a></p>';
+  if(L.length){
+    h+='<div class="lhead"><h2>Le tue pianificazioni</h2></div><p class="hint">Quello che avevi scritto resta qui, da rileggere'+perQuanto()+'.</p>';
+    L.forEach(function(x){
+      var rev=pianRev(x.W.pian).trim();
+      h+='<div class="card pad ro pianro"><h3 style="margin:0 0 4px;font-size:17px">'+(x.cur?"Settimana in corso":wkLabel(x.W.inizio))+'</h3>'+
+        (rev?'<div class="lb">Com’era andata la volta prima</div><p>'+nl(rev)+'</p>':"")+pianRO(x.W)+'</div>';
+    });
+    h+='<div class="sendbox"><p>Puoi portare tutto in Marea con un file protetto da password. Qui non si cancella niente.</p><div class="row">'+
+      '<button type="button" class="tbtn primary" id="pianPorta">Porta in Marea</button>'+
+      (pianHas(S.pian)?'<button type="button" class="tbtn" data-act="print">PDF della scheda</button>':'')+'</div></div>';
+  }
   document.getElementById("pbox").innerHTML=h;
-  var dt=pDate("sab");
-  setBrand("Pianificazione",dt?"weekend del "+dd(dt):"il mio weekend");
+  setBrand("Pianificazione","ora in Marea");
 }
-function slotHTML(){
-  var x=peek(pcur.d,pcur.s), dn=pcur.d==="g3"?"Giorno a scelta":PDAYS.filter(function(d){return d[0]===pcur.d;})[0][1];
-  var sn=PSLOTS.filter(function(s){return s[0]===pcur.s;})[0][1];
-  var h='<section class="pslot"><h2>'+dn+' · '+sn.toLowerCase()+'</h2>';
-  h+=pfield("att","Attività","Scrivi cosa farai, non solo dove sarai: invece di «sto a casa», «dormo fino a tardi, poi giro per casa mangiucchiando». Anche non fare niente è un’attività.","es. Pranzo dai nonni, poi pomeriggio libero in camera",x.att,true);
-  h+='<p class="flab">Prevedi una situazione difficile?</p><div class="yn"><button type="button" data-pb="si" data-v="si" aria-pressed="'+(x.pb==="si")+'">Sì</button><button type="button" data-pb="no" data-v="no" aria-pressed="'+(x.pb==="no")+'">No</button></div>';
-  if(x.pb==="si")h+='<p class="marea-l">Vuoi prepararla con più calma, una domanda alla volta? <a href="https://marea.150796.xyz/" target="_blank" rel="noopener">Apri Marea</a></p><p class="marea-n">Marea è un’app a parte, con i suoi dati protetti da PIN: da qui non passa niente.</p>';
-  if(x.pb==="no")h+='<p class="note">Va bene. Prova solo a chiederti: nessuna difficoltà perché sai già come gestirla, o perché la stai evitando? Anche «sabato dormo tutto il giorno» può nascondere una situazione difficile.</p>';
-  if(x.pb==="si"){
-    h+=pfield("dif","Situazione problematica","Descrivila in modo preciso: dove, quando, come. Non «il telefono», ma «la sera a letto scorro i social per ore».","es. Alle 18, quando tornano tutti a casa, temo di litigare con mia sorella",x.dif);
-    h+='<label class="flab" for="pf_emo">Emozione</label><p class="fh">Cosa provi adesso, pensandoci? E cosa potresti provare se succedesse?</p>'+
-       '<input type="text" id="pf_emo" data-ps="emo" autocomplete="off" value="'+esc(x.emo)+'" placeholder="Scrivila con parole tue o tocca qui sotto">'+
-       '<div class="chips">'+EMO.map(function(e){return '<button type="button" class="chip" data-pemo="'+e+'">+ '+e+'</button>';}).join("")+'</div>';
-    h+=pfield("cons","Conseguenze","Cosa potrebbe succedere se la situazione si verificasse? Scrivi i comportamenti che di solito metti in atto in quella situazione, compresi isolarti, evitare, rimuginare.","es. Mi chiudo in camera e compro online per calmarmi",x.cons);
-    h+='<p class="flab">Obiettivi</p><p class="fh">Specifici e realistici, con una scadenza. Se un obiettivo è grande, dividilo in passi piccoli.</p><div class="obj">'+
-       '<label><b>Breve</b><input type="text" data-ps="obB" value="'+esc(x.obB)+'" placeholder="es. Sabato sera resto a cena con tutti"></label>'+
-       '<label><b>Medio</b><input type="text" data-ps="obM" value="'+esc(x.obM)+'" placeholder="es. Entro un mese, una cena in famiglia senza litigi"></label>'+
-       '<label><b>Lungo</b><input type="text" data-ps="obL" value="'+esc(x.obL)+'" placeholder="es. Un rapporto più tranquillo con mia sorella"></label></div>';
-    h+=pfield("strat","Strategie","Cosa puoi fare per gestire l’emozione, non solo per riempire il tempo? Se non ti viene in mente niente lascia vuoto: le strategie si cercano anche in gruppo.","es. Prima di cena faccio dieci minuti di respiro; se sale la rabbia esco in giardino",x.strat)+
-       '<div id="psv">'+saveBtn(x.strat)+'</div>';
-    h+=fnBox('Idee per le strategie','<p>Le strategie si dividono in cinque famiglie:</p><ul>'+
-       '<li><b>Scegliere la situazione</b>: chiedere a una persona di fiducia di esserci; mettere per iscritto i pro e i contro prima di decidere se andare.</li>'+
-       '<li><b>Cambiare la situazione</b>: dire con calma e chiarezza cosa ti serve o cosa non va, senza aggredire. Come dirlo: <a href="#guida/relazioni/3">DEAR MAN</a>.</li>'+
-       '<li><b>Spostare l’attenzione</b>: musica, disegno, canto, attività piacevoli.</li>'+
-       '<li><b>Guardare la situazione in un altro modo</b>: ripensare a com’è andata una situazione simile in passato; controllare i fatti, separandoli dalle interpretazioni. Ne parla il capitolo <a href="#guida/trappole/1">Trappole mentali</a>.</li>'+
-       '<li><b>Calmare la risposta del corpo</b>: respiro, rilassamento, esercizio fisico.</li></ul>'+
-       '<p>Quando nient’altro sembra funzionare restano sempre la TIP, un messaggio al tutor e, se prescritta, la terapia al bisogno.</p>',FNX.pian);
+document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("#pianPorta"))portaInMarea();});
+
+/* ---------- Porta in Marea: lo stesso file cifrato del backup di Marea (PBKDF2 SHA-256 e AES-GCM, vedi js/store.js e js/crypto.js di Marea) ---------- */
+var MAREA="https://marea.150796.xyz/", MAREA_ITER=400000, MAREA_TESTO=20000;
+function scritto(v){return String(v==null?"":v).trim()!=="";}
+function nomeGiorno(d){var dt=pDate(d); return (d==="g3"?"Giorno a scelta":(d==="dom"?"Domenica":"Sabato"))+(dt?" "+dd(dt):"");}
+function uMax(P){var u=0,sl=P.sl||{};for(var k in sl)u=Math.max(u,(sl[k]&&+sl[k].u)||0);return u;}
+/* Una lettura con TUTTO il testo di una pianificazione. Id e data restano gli stessi a ogni esportazione: reimportare non crea doppioni. */
+function letturaMarea(x){
+  return withWeek(x.W,function(){
+    var P=S.pian, sez=[], ini=parseD(S.inizio), conG3=false;
+    function metti(b,tit,v){
+      if(!scritto(v))return; v=String(v);
+      if(tit)b.push({t:"sottotitolo",testo:tit});
+      for(var i=0;i<v.length;i+=MAREA_TESTO)b.push({t:"p",testo:v.slice(i,i+MAREA_TESTO)});   /* Marea tronca i blocchi più lunghi */
+    }
+    if(scritto(pianRev(P))){var r=[];metti(r,"",pianRev(P));sez.push({id:"rev",titolo:"Com’è andata la volta scorsa",blocchi:r});}
+    PDAYS.forEach(function(d){PSLOTS.forEach(function(s){
+      var z=peek(d[0],s[0]), b=[];
+      metti(b,"Attività",z.att);
+      if(z.pb)metti(b,"Prevedi una situazione difficile?",z.pb==="si"?"Sì":"No");
+      metti(b,"Situazione problematica",z.dif); metti(b,"Emozione",z.emo); metti(b,"Conseguenze",z.cons);
+      metti(b,"Obiettivo a breve termine",z.obB); metti(b,"Obiettivo a medio termine",z.obM); metti(b,"Obiettivo a lungo termine",z.obL);
+      metti(b,"Strategie",z.strat);
+      if(b.length){sez.push({id:d[0]+"-"+s[0],titolo:nomeGiorno(d[0])+" · "+s[1].toLowerCase(),blocchi:b});if(d[0]==="g3")conG3=true;}
+    });});
+    var g3=parseD(P.g3);
+    if(g3&&!conG3)sez.push({id:"g3",titolo:"Giorno a scelta",blocchi:[{t:"p",testo:dd(g3)+"/"+g3.getFullYear()}]});
+    var t=uMax(P)||(ini?+ini:0);
+    return {id:"",titolo:"Pianificazione · "+(ini?"settimana dal "+dd(ini)+"/"+ini.getFullYear():"settimana senza data"),
+      sottotitolo:"Da Lunario",data:ini?S.inizio:"",aggiornata:t?new Date(t).toISOString():"",sezioni:sez};
+  });
+}
+/* Un foglio di Marea (stessa struttura di Modello.vuoto) per ogni momento della settimana in corso con una situazione prevista */
+function fogliMarea(){
+  var out=[], P=S.pian, ini=parseD(S.inizio);
+  PDAYS.forEach(function(d){PSLOTS.forEach(function(s){
+    var z=peek(d[0],s[0]); if(!(z.pb==="si"||scritto(z.dif)))return;
+    var id="lunario-"+S.wk+"-"+d[0]+"-"+s[0], quando=nomeGiorno(d[0])+" · "+s[1].toLowerCase();
+    var sit=String(z.dif||"").trim().replace(/\s+/g," "), giorno=fmtISO(z.u>0?new Date(z.u):(ini||new Date(0)));
+    var strat=String(z.strat||"").split("\n").filter(scritto), dt=pDate(d[0]);
+    out.push({
+      id:id, titolo:sit?(sit.length>60?sit.slice(0,59).trim()+"…":sit):quando, data:dt?fmtISO(dt):"", stato:"preparare", creato:giorno, modificato:giorno, nome:"",
+      attivita:{cosa:z.att||"",con:"",quando:quando,luogo:""},
+      situazione:z.dif||"",
+      emozioni:{scelte:[],altre:z.emo||"",adesso:null,temo:null},
+      corpo:{scelti:[],libero:""},
+      conseguenze:{scelte:[],altre:z.cons||"",dettagli:{},stati:{}},
+      pensieri:[], fraseFatti:"", fattiTrovati:"", cosaDicono:"", giustificate:{}, volteA:[], volteB:[],
+      confronto:["","","","","","",""], insieme:["","",""], procontro:[],
+      obiettivi:{principali:[0,1,2].map(function(){return {testo:"",scadenza:"",passi:["","",""]};}),breve:z.obB||"",medio:z.obM||"",lungo:z.obL||"",controllo:{breve:[],medio:"",lungo:""}},
+      /* «mia-»: Marea mostra così le strategie scritte a mano */
+      strategie:strat.length?[{sid:"mia-"+id,fase:"prima",nome:"La mia strategia",rif:"",quando:"",passi:strat,perche:"",azione:""}]:[],
+      serata:null, revisione:{successo:"",funzionato:"",nonFunzionato:"",cambio:"",data:""}, saltati:[], preferiti:[]
+    });
+  });});
+  return out;
+}
+function datiPerMarea(){
+  var letture=pianSalvate().map(function(x){
+    var id=(x.cur?S.wk:x.W.id)+(x.doppia?"-passata":"");
+    var l=letturaMarea({W:x.W}); l.id="lunario-"+id; return l;
+  });
+  return {fogli:pianHas(S.pian)?fogliMarea():[],letture:letture,esportato:fmtISO(new Date())};
+}
+function b64buf(buf){var a=new Uint8Array(buf),s="",i;for(i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s);}
+function fileMarea(pw,testo){
+  var salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)), enc=new TextEncoder();
+  return crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]).then(function(base){
+    return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:salt,iterations:MAREA_ITER},base,{name:"AES-GCM",length:256},false,["encrypt"]);
+  }).then(function(k){return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,enc.encode(testo));}).then(function(ct){
+    return JSON.stringify({formato:"marea-backup",v:1,kdf:{nome:"PBKDF2",hash:"SHA-256",iter:MAREA_ITER,salt:b64buf(salt)},cifrario:{nome:"AES-GCM",iv:b64buf(iv)},dati:b64buf(ct)});
+  });
+}
+function portaInMarea(){
+  var link='<a href="'+MAREA+'" target="_blank" rel="noopener">';
+  if(!(window.crypto&&window.crypto.subtle&&window.TextEncoder)){
+    ask("Non si può preparare il file","<p>Questo browser non riesce a proteggere il file con la password, quindi non ne crea nessuno. Apri Lunario con Safari o Chrome aggiornati, dall’indirizzo che comincia con https. In Lunario resta tutto com’è.</p>",[{t:"OK",v:0,cls:"primary"}]);
+    return;
   }
-  return h+'</section>';
+  openModal('<h2>Porta in Marea</h2><p>Scegli una password di 4-10 cifre per il file: la scriverai in Marea quando lo importi, e non si può recuperare.</p>'+
+    '<label class="flab" for="mp1">Password</label><input type="password" id="mp1" inputmode="numeric" maxlength="10" autocomplete="off">'+
+    '<label class="flab" for="mp2">Ripeti la password</label><input type="password" id="mp2" inputmode="numeric" maxlength="10" autocomplete="off">'+
+    '<p id="mp_msg" role="status" style="font-weight:600;color:var(--accent);min-height:1.4em"></p>'+
+    '<div class="acts"><button type="button" class="tbtn primary" id="mp_go">Prepara il file</button><button type="button" class="tbtn" data-close>Annulla</button></div>');
+  var p1=document.getElementById("mp1"), p2=document.getElementById("mp2"), msg=document.getElementById("mp_msg"), go=document.getElementById("mp_go");
+  [p1,p2].forEach(function(p){p.addEventListener("input",function(){var v=p.value.replace(/\D/g,"");if(v!==p.value)p.value=v;});});
+  function fallito(){msg.textContent="Non sono riuscito a preparare il file. In Lunario resta tutto com’è: puoi riprovare.";go.disabled=false;}
+  go.onclick=function(){
+    var pw=p1.value;
+    if(!/^\d{4,10}$/.test(pw)){msg.textContent="La password deve avere da 4 a 10 cifre.";return;}
+    if(pw!==p2.value){msg.textContent="Le due password non coincidono.";return;}
+    go.disabled=true; msg.textContent="Preparo il file…";
+    var lavoro;
+    try{lavoro=fileMarea(pw,JSON.stringify(datiPerMarea()));}catch(e){fallito();return;}
+    lavoro.then(function(testo){
+      if(!msg.isConnected||!modal.classList.contains("open"))return;   /* annullato nel frattempo */
+      var nome="marea-da-lunario-"+fmtISO(new Date())+".json", condivide=false;
+      try{condivide=!!(navigator.canShare&&navigator.canShare({files:[new File([testo],nome,{type:"application/json"})]}));}catch(e){}
+      openModal('<h2>File pronto</h2><p>Il file <b>'+nome+'</b> è protetto dalla password che hai scelto.</p>'+
+        '<p>'+(condivide?'Tocca <b>Condividi il file</b> e salvalo (su iPhone: <b>Salva su File</b>).':'Tocca <b>Salva il file</b>: lo trovi nei download.')+' Poi:</p>'+
+        '<ol><li>'+link+'Apri Marea</a>. Se hai Marea sulla schermata Home, aprila da quell’icona.</li><li>Tocca <b>Importa un backup</b>.</li><li>Scegli il file e scrivi la password.</li></ol>'+
+        '<p>In Lunario non si cancella niente.</p>'+
+        '<div class="acts"><button type="button" class="tbtn primary" id="mp_share">'+(condivide?"Condividi il file":"Salva il file")+'</button><button type="button" class="tbtn" data-close>Chiudi</button></div>');
+      /* la condivisione parte dentro il tocco: PBKDF2 è lento e il file è già pronto */
+      document.getElementById("mp_share").onclick=function(){
+        consegna(testo,nome,"application/json",{titolo:"File per Marea",nota:"Ora "+link+"apri Marea</a>, tocca <b>Importa un backup</b>, scegli questo file e scrivi la password. Se hai Marea sulla schermata Home, aprila da quell’icona. In Lunario non si cancella niente."});
+      };
+    },fallito);
+  };
 }
-function pTouch(){var x=slot(pcur.d,pcur.s);x.u=Date.now();save();}
-function refreshDots(){
-  document.querySelectorAll("[data-pslot]").forEach(function(b){b.classList.toggle("has",slotFilled(pcur.d,b.dataset.pslot));});
-  document.querySelectorAll("[data-pday]").forEach(function(b){var n=PSLOTS.filter(function(s){return slotFilled(b.dataset.pday,s[0]);}).length;var i=b.querySelector("i");if(i)i.className=n===3?"full":(n?"part":"");});
-}
-document.addEventListener("input",function(ev){
-  var el=ev.target;
-  if(el.dataset.ps){slot(pcur.d,pcur.s)[el.dataset.ps]=el.value;pTouch();refreshDots();if(el.dataset.ps==="strat"){var sv=document.getElementById("psv");if(sv)sv.innerHTML=saveBtn(el.value);}}
-  else if(el.dataset.pr){S.pian[el.dataset.pr]=el.value;save();}
-});
-document.addEventListener("change",function(ev){if(ev.target.dataset.pr==="g3")renderPian();});
-document.addEventListener("click",function(ev){
-  var b;
-  if((b=ev.target.closest("[data-pday]"))){pcur.d=b.dataset.pday;renderPian();return;}
-  if((b=ev.target.closest("[data-pslot]"))){pcur.s=b.dataset.pslot;renderPian();return;}
-  if((b=ev.target.closest("[data-pgo]"))){var p=b.dataset.pgo.split(".");pcur.d=p[0];pcur.s=p[1];renderPian();window.scrollTo(0,document.querySelector(".pdays").offsetTop-120);return;}
-  if((b=ev.target.closest("[data-pb]"))){var x=slot(pcur.d,pcur.s);x.pb=x.pb===b.dataset.pb?"":b.dataset.pb;pTouch();document.getElementById("pslot").innerHTML=slotHTML();refreshDots();return;}
-  if((b=ev.target.closest("[data-pemo]"))){
-    var y=slot(pcur.d,pcur.s), e=b.dataset.pemo, cu=(y.emo||"").trim();
-    if(cu.toLowerCase().split(/\s*,\s*/).indexOf(e.toLowerCase())<0)y.emo=cu?cu+", "+e.toLowerCase():e;
-    pTouch(); document.getElementById("pf_emo").value=y.emo; return;
-  }
-});
 function buildPian(){
   var P=S.pian, rows="";
   PDAYS.forEach(function(d){
@@ -2361,7 +2387,7 @@ function buildPian(){
   var h='<div class="page"><div class="ptitle"><span>Scheda di Pianificazione e Problem-Solving</span><span>Gruppo Pianificazione · metodo GET</span></div>';
   h+='<table class="meta"><colgroup><col style="width:50mm"><col style="width:38mm"><col></colgroup><tr><td><span class="q">Nome</span><span class="a">'+esc(S.nome)+'</span></td>'+
      '<td><span class="q">Weekend</span><span class="a">'+(sab?dd(sab)+" e "+dd(pDate("dom")):"")+'</span></td>'+
-     '<td><span class="q">Com’è andata la volta scorsa?</span><span class="a">'+nl(P.rev)+'</span></td></tr></table>';
+     '<td><span class="q">Com’è andata la volta scorsa?</span><span class="a">'+nl(pianRev(P))+'</span></td></tr></table>';
   h+='<table class="main"><colgroup><col style="width:17mm"><col style="width:17mm"><col><col><col style="width:26mm"><col><col><col></colgroup>'+
      '<thead><tr><th>Giorno</th><th>Momento</th><th>Attività</th><th>Situazione problematica</th><th>Emozione</th><th>Conseguenze</th><th>Obiettivi<span>a breve, medio e lungo termine</span></th><th>Strategie</th></tr></thead><tbody>'+rows+'</tbody></table>';
   h+='<div class="leg"><b>Obiettivi:</b> B = a breve termine · M = a medio termine · L = a lungo termine.</div></div>';
@@ -3085,7 +3111,8 @@ m:`<p>Il tutor non segue gruppi in cui ci sei anche tu: così, nel gruppo, nessu
 <p>Perché scriverle? Quando una giornata va male, la memoria tende a dire «è andato tutto male». Le schede compilate subito mostrano com’è andata davvero e permettono di vedere i cambiamenti mese dopo mese.</p>
 <p>Se una volta non riesci a compilarla, non colpevolizzarti: anche la fatica a farlo è qualcosa di cui si può parlare. Cosa l’ha resa così difficile?</p>`,
 m:`<p>All’inizio quasi tutti fanno fatica. Le schede vengono dimenticate, oppure sembrano inutili («tanto mi conosco già»), oppure mettere per iscritto la propria sofferenza fa male perché la rende più visibile. Con il tempo diventa più facile.</p>
-<p>In questa app trovi la <b>Scheda Crisi</b> e la <b>Scheda di Pianificazione</b>, con gli stessi campi di quelle dei gruppi, e il <b>Check-in</b> di emozioni e corpo, preso dalle schede di Attivazione Emotiva. C’è anche la <b>Cassetta degli attrezzi</b>, con gli esercizi e il tuo piano per i momenti difficili. E c’è la <b>diary card</b> bi-giornaliera, la prima sezione, da compilare mattina e pomeriggio e da guardare con il tutor.</p>`},
+<p>In questa app trovi la <b>Scheda Crisi</b>, con gli stessi campi di quella del gruppo, e il <b>Check-in</b> di emozioni e corpo, preso dalle schede di Attivazione Emotiva. C’è anche la <b>Cassetta degli attrezzi</b>, con gli esercizi e il tuo piano per i momenti difficili. E c’è la <b>diary card</b> bi-giornaliera, la prima sezione, da compilare mattina e pomeriggio e da guardare con il tutor.</p>
+<p>Le situazioni difficili, quelle che nel gruppo si preparano con la <b>Scheda di Pianificazione</b>, qui non si scrivono più: si preparano in <a href="https://marea.150796.xyz/" target="_blank" rel="noopener">Marea</a>.</p>`},
 {t:"Un clima senza giudizio",fn:"get 80-84, 222-223, 234-236",b:`
 <p>In tutti i gruppi vale una regola: <b>non si giudica</b>. Né con le parole, né con risate o sguardi. Ogni esperienza ha lo stesso diritto di esistere e non c’è un modo giusto o sbagliato di sentire.</p>
 <p>Si impara anche a <b>descrivere</b> invece di giudicare se stesse. Al posto di «non ci sono riuscita, sono un disastro» si prova a dire «ho notato che mi distraevo e che la mente era piena di pensieri».</p>`,
@@ -3317,7 +3344,7 @@ m:`<p>«Non le volevo più, le emozioni.» Quando il dolore è troppo, capita di
 <ul><li>ho avuto un attacco d’ansia a cena con le amiche? Non vado più a cena fuori;</li>
 <li>l’ansia è partita a lezione? Non ci vado più e studio da casa.</li></ul>
 <p>Il problema è che l’evitamento <b>si alimenta da solo</b>: più eviti, meno ti senti capace; meno ti senti capace, più la situazione fa paura, e più eviti. Intanto la vita si restringe.</p>
-<p>Non si tratta di buttarsi in tutto, ma di fare <b>piccoli passi</b>, preparati prima. È proprio quello che si fa nella <a href="#pian">Pianificazione</a>.</p>`,
+<p>Non si tratta di buttarsi in tutto, ma di fare <b>piccoli passi</b>, preparati prima. È proprio quello che si fa nel gruppo di Pianificazione, e per scriverli puoi usare <a href="https://marea.150796.xyz/" target="_blank" rel="noopener">Marea</a>.</p>`,
 m:`<p>L’evitamento ha tante forme: allontanarsi dalle persone, lasciare uno sport o un’attività, rimandare compiti ed esami, fino a non riuscire più ad andare a scuola o al lavoro. Da fuori a volte sembra pigrizia o mancanza di voglia. Non lo è: è un modo di <b>proteggersi</b> da emozioni che sembrano insopportabili.</p>
 <p>In terapia c’è una regola che fa spesso da bussola: quando vorresti solo scappare, è il momento di restare; quando vorresti isolarti, è il momento di aprirti agli altri. Non sempre si riesce, ma è una guida preziosa.</p>
 <p>Anche prendersi cura dei fattori di vulnerabilità non vuol dire chiudersi per non correre rischi: evitare tutto abbassa la tolleranza alle emozioni, invece di alzarla.</p>`},
@@ -3571,7 +3598,7 @@ m:`<p>Aspettare che una crisi passi non vuol dire stare con le mani in mano: è 
 <li>curare i disturbi fisici, anche quelli piccoli;</li>
 <li>muoverti un po’ ogni giorno;</li>
 <li>non esagerare con caffè, tè ed energetici, che tengono acceso l’allarme.</li></ul>
-<p>Sembrano cose banali, ma metterle in pratica ogni giorno è difficile per tutti. Puoi portarle nella <a href="#pian">Pianificazione</a> come obiettivi piccoli e concreti.</p>`,
+<p>Sembrano cose banali, ma metterle in pratica ogni giorno è difficile per tutti. Puoi prepararle in <a href="https://marea.150796.xyz/" target="_blank" rel="noopener">Marea</a>, come obiettivi piccoli e concreti.</p>`,
 m:`<p>Prenditi ogni tanto un momento per chiederti come sta il tuo corpo, prima e dopo qualcosa: un esercizio, una giornata pesante, un gruppo. Con il <a href="#check/nuovo">Check-in</a> puoi confrontare il prima e il dopo e vedere che quello che fai può cambiare come ti senti.</p>
 <p>Prendersi cura del corpo non è una cosa da fare «dopo», quando la testa sarà a posto: corpo e mente si aiutano a vicenda. Quando il corpo si rilassa davvero, anche il sistema nervoso si calma.</p>`}
 ],prova:[
@@ -3737,7 +3764,7 @@ m:`<p>Un esempio. Vuoi chiedere a tua sorella di non prendere i tuoi vestiti sen
 <li><b>M</b>: se lei risponde «anche tu prendi le mie cose!», puoi dire: «Ne parliamo dopo, se vuoi. Adesso vorrei sapere se per te va bene chiedermelo».</li>
 <li><b>A</b>: voce calma, sguardo diritto, niente porte sbattute.</li>
 <li><b>N</b>: «Se ti serve all’ultimo momento, basta un messaggio.»</li></ul>
-<p>All’inizio può sembrare artificiale. È normale: come ogni abilità, diventa più naturale con la pratica. Puoi prepararla per iscritto nella <a href="#pian">Pianificazione</a>.</p>`},
+<p>All’inizio può sembrare artificiale. È normale: come ogni abilità, diventa più naturale con la pratica. Puoi prepararla per iscritto in <a href="https://marea.150796.xyz/" target="_blank" rel="noopener">Marea</a>.</p>`},
 {t:"GIVE: curare la relazione",fn:"ct 12|dbt",b:`
 <p><b>GIVE</b> sposta l’attenzione sull’altra persona: i suoi pensieri e le sue emozioni.</p>
 <div class="tw">
@@ -4037,7 +4064,7 @@ function setBrand(t,sub){document.getElementById("brandT").textContent=t;documen
 function showView(v){
   curView=v;
   ["diary","crisi","pian","check","cassetta","guida","storia"].forEach(function(x){document.getElementById("v-"+x).hidden=v!==x;});
-  document.getElementById("btnPrint").hidden=v==="guida";
+  document.getElementById("btnPrint").hidden=v==="guida"||(v==="pian"&&!pianHas(S.pian));
   document.querySelectorAll(".views [data-view], .tabbar [data-view]").forEach(function(b){if(b.dataset.view===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
 }
 function route(){
@@ -4230,7 +4257,7 @@ function showPromemoria(){
 })();
 /* ---------- Diario mai usato? (lo chiede l'avviso «Hai usato Diario GET?») ----------
    Vero solo se non c'è niente oltre a quello che l'app crea da sé. Non contano wk, inizio, archMesi, le caselle vuote
-   (la Pianificazione ne prepara guardandola) e le schede aperte e lasciate vuote. Nel dubbio: ha dati. */
+   (fino alla v18 la Pianificazione ne preparava guardandola) e le schede aperte e lasciate vuote. Nel dubbio: ha dati. */
 window.lunarioVuoto=function(){
   function pieno(v){   /* toglie "", 0, null, false e gli oggetti rimasti vuoti */
     if(Array.isArray(v))return v.map(function(x){var y=pieno(x);return y===undefined?null:y;});
@@ -4277,6 +4304,25 @@ route();
   az.appendChild(salva); az.appendChild(capito); w.appendChild(az); box.appendChild(w);
   top.parentNode.insertBefore(box,top.nextSibling);
 })();
+avvisoPian();
+/* ---------- La Pianificazione ora è in Marea: solo a chi ne ha di salvate, finché non tocca «Ho capito» ----------
+   Se c'è l'avviso dei dati illeggibili aspetta la volta dopo. */
+function avvisoPian(){
+  var VISTO=SK+".pian.visto", top=document.querySelector("header.top");
+  try{if(localStorage.getItem(VISTO)!==null)return;}catch(e){}
+  if(!top||document.querySelector(".avviso-dati, .avviso-pian")||!pianSalvate().length)return;
+  function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  var box=el("section","avviso-nuovo avviso-pian"), w=el("div","wrap"), az=el("div","avviso-azioni");
+  box.setAttribute("aria-label","La Pianificazione ora è in Marea"); box.setAttribute("role","status");
+  w.appendChild(el("p","avviso-titolo","La Pianificazione ora è in Marea"));
+  w.appendChild(el("p","avviso-testo","Quello che hai già scritto resta qui, da rileggere"+perQuanto()+". Se vuoi, puoi portarlo in Marea."));
+  var vedi=el("button","tbtn primary","Vedi e porta in Marea"), capito=el("button","tbtn","Ho capito");
+  vedi.type=capito.type="button";
+  vedi.addEventListener("click",function(){location.hash="#pian"; window.scrollTo(0,0);});
+  capito.addEventListener("click",function(){try{localStorage.setItem(VISTO,"1");}catch(e){} box.remove();});
+  az.appendChild(vedi); az.appendChild(capito); w.appendChild(az); box.appendChild(w);
+  top.parentNode.insertBefore(box,top.nextSibling);
+}
 })();
 </script>
 <script>
