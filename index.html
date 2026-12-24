@@ -495,8 +495,11 @@ details.gbox>summary small{display:block;font-weight:400;color:var(--muted);font
     #v-diary .seg button{min-height:44px}
 }
 @media (max-width:370px){#v-diary .opt{width:42px;height:46px}#v-diary .opt.wide{width:62px}}
+#v-diary .rrow .rl .hint{display:block;font-size:13px;line-height:1.35;color:var(--muted);font-weight:400}
 /* Telefono: la scritta «3 = piuttosto forte» sta accanto al nome, così ogni riga è più bassa */
-@media (max-width:759px){#v-diary .rrow{gap:6px 10px;padding:8px 0}#v-diary .rrow .rl{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}#v-diary .rrow .rl .cap{display:inline;min-height:0}}
+@media (max-width:759px){#v-diary .rrow{gap:6px 10px;padding:8px 0}#v-diary .rrow .rl{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}#v-diary .rrow .rl .cap{display:inline;min-height:0}#v-diary .rrow .rl .hint{flex-basis:100%;order:1}}
+/* Schermi stretti (320 px): la fila 0-5 resta una sola e ci sta nella scheda */
+@media (max-width:350px){#v-diary .opts{gap:3px}#v-diary .grp{padding-left:6px;padding-right:5px}#v-diary .emo .pad{padding-left:7px;padding-right:7px}}
 #v-diary .opt[aria-pressed="true"]{color:#fff;border-color:transparent}
 #v-diary .c-rose .opt[aria-pressed="true"]{background:var(--rose)}
 #v-diary .c-lav .opt[aria-pressed="true"]{background:var(--lav)}
@@ -895,21 +898,22 @@ function opts(k,vals,wide){
   return h+'</div>';
 }
 function capFor(k){var v=get(k);return v===""?"":v+" = "+LEG[+v];}
-function rate(label,k){
-  return '<div class="rrow"><div class="rl">'+esc(label)+'<span class="cap" data-cap="'+k+'">'+capFor(k)+'</span></div>'+opts(k,[0,1,2,3,4,5])+'</div>';
+function rate(label,k,nota){
+  return '<div class="rrow"><div class="rl">'+esc(label)+(nota?'<span class="hint">'+esc(nota)+'</span>':'')+'<span class="cap" data-cap="'+k+'">'+capFor(k)+'</span></div>'+opts(k,[0,1,2,3,4,5])+'</div>';
 }
 function yn(label,k){return '<div class="rrow"><div class="rl">'+esc(label)+'</div>'+opts(k,["Sì","No"],true)+'</div>';}
 
+var NOTA_INT="Quanto era forte la spinta a farlo, anche se non l’hai fatto";
 function slotHTML(d,s){
   var p="d"+d+"."+s+".", names=condNames(), h="";
   h+='<section class="slot" data-slot="'+s+'"'+(cur.s===s?'':' hidden')+'><h2 class="sh">'+SLOTS[s]+'</h2>';
   h+='<div class="card"><h3>Comportamenti</h3>';
-  h+='<div class="grp c-rose"><div class="gt"><span class="dot"></span>Gesti autolesivi</div>'+rate("Intenzione",p+"aut_i")+yn("Azione",p+"aut_a")+'</div>';
+  h+='<div class="grp c-rose"><div class="gt"><span class="dot"></span>Gesti autolesivi</div>'+rate("Intenzione",p+"aut_i",NOTA_INT)+yn("Azione",p+"aut_a")+'</div>';
   h+='<div class="grp c-lav"><div class="gt"><span class="dot"></span>Tentativi di suicidio</div>'+rate("Pensiero",p+"sui_p")+yn("Azione",p+"sui_a")+
      '<div class="care'+(+get(p+"sui_p")>=4?' on':'')+'" data-care="'+p+'sui_p">Se adesso i pensieri sono molto forti, apri <a href="#cassetta/sos">Sto male adesso</a> nella cassetta degli attrezzi o contatta il tuo terapeuta. In emergenza chiama il <b>112</b>.</div></div>';
   var any=false;
   names.forEach(function(n,i){ if(!n)return; any=true;
-    h+='<div class="grp c-sand"><div class="gt"><span class="dot"></span>'+esc(n)+'</div>'+rate("Intenzione",p+"c"+(i+1)+"_i")+yn("Azione",p+"c"+(i+1)+"_a")+'</div>';
+    h+='<div class="grp c-sand"><div class="gt"><span class="dot"></span>'+esc(n)+'</div>'+rate("Intenzione",p+"c"+(i+1)+"_i",NOTA_INT)+yn("Azione",p+"c"+(i+1)+"_a")+'</div>';
   });
   if(!any) h+='<div class="empty-cond">Non hai ancora scelto le tue condotte. <button type="button" class="linkbtn" data-open-setup>Aggiungile in “La mia settimana”</button>.</div>';
   h+='</div>';
@@ -1546,6 +1550,7 @@ function showHelp(){
   openModal('<h2>Come si usa</h2>'+
   '<h4>La diary card</h4><ul><li>In <b>La mia settimana</b> scrivi nome, data di inizio e le condotte che vuoi osservare (fino a 4).</li>'+
   '<li>Scegli il giorno e la fascia (mattina o pomeriggio), poi tocca i numeri: <b>0</b> = per niente … <b>5</b> = fortissimo. Se tocchi di nuovo lo stesso numero lo cancelli.</li>'+
+  '<li><b>Intenzione</b> è quanto era forte la spinta a farlo, anche se poi non l’hai fatto. <b>Azione</b> è se è successo. Per esempio, con il rimuginio: il numero è quanto ti sentivi tirare dentro quei pensieri; Azione «Sì» se ci sei rimasta dentro.</li>'+
   '<li>Su un computer vedi mattina e pomeriggio affiancati.</li></ul>'+
   '<h4>La Scheda Crisi</h4><ul><li>Dopo ogni crisi tocca <b>+ Nuova crisi</b> e rispondi alle domande, una alla volta. Puoi fermarti quando vuoi: tutto si salva da solo e ritrovi la scheda nell’elenco.</li>'+
   '<li>Annota anche le <b>crisi sventate</b>.</li><li>Nome e data di inizio sono gli stessi della diary card: servono per il PDF.</li></ul>'+
