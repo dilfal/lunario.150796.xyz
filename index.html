@@ -1564,7 +1564,7 @@ function showHelp(){
   '<h4>Nuova settimana e Il mio andamento</h4><ul><li><b>Menu → Nuova settimana</b> chiude la settimana: diary card, crisi e le pianificazioni già scritte passano tra le <b>settimane passate</b>, da rileggere, e la nuova settimana parte vuota.</li>'+
   '<li>In <b>Menu → Il mio andamento</b> vedi i grafici delle settimane, apri quelle passate e scegli per quanto tempo tenerle su questo dispositivo. I numeri restano sempre.</li>'+
   '<li>Le situazioni difficili ora si preparano in <a href="https://marea.150796.xyz/" target="_blank" rel="noopener">Marea</a>. Quello che avevi già scritto lo rileggi in <a href="#pian" data-close>Le tue pianificazioni</a>, e da lì puoi portarlo in Marea.</li></ul>'+
-  '<h4>Prima della seduta o del gruppo</h4><ul><li><b>PDF</b> (su telefono in <b>Menu → Crea il PDF di questa sezione</b>, su computer in alto): crea il foglio della sezione che hai aperta, da stampare o salvare in PDF. Su iPhone, nella finestra di stampa allarga l’anteprima con due dita, poi <b>Condividi</b> e <b>Salva su File</b>. Se il foglio esce in verticale, imposta <b>Orizzontale</b>.</li>'+
+  '<h4>Prima della seduta o del gruppo</h4><ul><li><b>PDF</b> (su telefono in <b>Menu → Crea il PDF di questa sezione</b>, su computer in alto): crea il foglio della sezione che hai aperta, da stampare o salvare in PDF. Nell’anteprima scegli se farlo in bianco e nero o a colori. Su iPhone, nella finestra di stampa allarga l’anteprima con due dita, poi <b>Condividi</b> e <b>Salva su File</b>. Se il foglio esce in verticale, imposta <b>Orizzontale</b>.</li>'+
   '<li><b>PDF di un periodo</b> (Menu o Il mio andamento): mette in un solo PDF le schede di più settimane, per esempio dell’ultimo mese.</li>'+
   '<li><b>Menu → Esporta o carica i dati → Invia i dati</b>: crea un solo file con tutto (diary card, crisi, pianificazione, check-in, cassetta e settimane passate) da mandare al tutor. Fallo <b>ogni settimana, prima di «Nuova settimana»</b>.</li></ul>'+
   '<h4>Più dispositivi</h4><ul><li>Ogni dispositivo ha i suoi dati. Sul dispositivo dove hai compilato apri <b>Menu → Esporta o carica i dati → Invia i dati</b>, poi sull’altro <b>Carica i dati</b> e scegli quel file. Le schede vengono unite: per ogni casella resta la risposta più recente.</li>'+
@@ -2202,20 +2202,35 @@ function fitPreview(){
     pg.parentNode.insertBefore(holder,pg);holder.appendChild(pg);pg.style.transform="scale("+k+")";
   });
 }
-/* «Stampa la settimana»: la sola diary card della settimana in corso (2 pagine), senza scelte.
-   Dal browser parte subito la stampa; sull'iPhone con l'app sulla Home si mostra l'anteprima con il solo pulsante del PDF */
+/* «Stampa la settimana»: la sola diary card della settimana in corso (2 pagine). Si apre sempre l'anteprima, con la scelta
+   bianco e nero / a colori: è ricordata a parte (SWK, di default a colori) e non tocca quella degli altri PDF (PK) */
+var SWK="diarioget.printcolor.sett", weekColor=true;
 function printWeek(){
   ensureInizio(); dropEmpty(); closeModal();
-  printFn=function(){return DiaryCard.buildPrint(true);};   /* sempre a colori, a prescindere dalla preferenza (che vale per gli altri percorsi) */
+  try{weekColor=localStorage.getItem(SWK)!=="0";}catch(e){}
   printNameFn=function(){var d=new Date();return "lunario-settimana-"+S.inizio+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+".pdf";};
+  showWeek();
+}
+/* Il selettore rifà tutta l'anteprima: un PDF già creato con gli altri colori non resta condivisibile */
+function showWeek(){
+  var color=weekColor;
+  printFn=function(){return DiaryCard.buildPrint(color);};
   var html=printFn();
   document.getElementById("print").innerHTML=html;
-  if(!isIosApp()){setTimeout(function(){window.print();},250);return;}
   openModal('<h2>Stampa la settimana</h2><p style="margin-top:0;color:var(--muted);font-size:14px">La diary card della settimana, in 2 pagine A4 orizzontali.</p>'+
-    '<div class="acts" style="margin:0 0 12px"><button class="tbtn primary" id="p_go">Crea il PDF</button><button class="tbtn" data-close>Chiudi</button></div>'+
+    '<div class="themeseg" role="group" aria-label="Colori della stampa" style="margin:0 0 12px;max-width:360px"><button type="button" data-pc="0" aria-pressed="'+(!color)+'">Bianco e nero</button><button type="button" data-pc="1" aria-pressed="'+color+'">A colori</button></div>'+
+    '<div class="acts" style="margin:0 0 12px"><button class="tbtn primary" id="p_go">'+(isIosApp()?'Crea il PDF':'Stampa o salva PDF')+'</button><button class="tbtn" data-close>Chiudi</button></div>'+
     '<div class="prev-scroll" id="prevBox">'+html+'</div>',true);
   fitPreview();
-  document.getElementById("p_go").onclick=function(){savePdf(html);};
+  document.getElementById("p_go").onclick=function(){
+    if(isIosApp()){savePdf(html);return;}
+    closeModal();setTimeout(function(){window.print();},250);
+  };
+  sheet.querySelectorAll("[data-pc]").forEach(function(b){b.onclick=function(){
+    weekColor=b.dataset.pc==="1";try{localStorage.setItem(SWK,weekColor?"1":"0");}catch(e){}
+    showWeek();
+    sheet.querySelector('[data-pc][aria-pressed="true"]').focus({preventScroll:true});
+  };});
   var cl=sheet.querySelector(".acts [data-close]");if(cl)cl.addEventListener("click",function(){printFn=null;printNameFn=null;});
 }
 document.getElementById("btnPrint").onclick=function(){openPrint();};
