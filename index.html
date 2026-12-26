@@ -470,8 +470,9 @@ details.gbox>summary small{display:block;font-weight:400;color:var(--muted);font
   #v-diary .slot[hidden]{display:block}
   #v-diary .seg{display:none}
 }
-#v-diary .slot>h2.sh{display:none;margin:14px 0 0;font-size:18px}
-@media (min-width:1000px){#v-diary .slot>h2.sh{display:block}}
+#v-diary .shr{display:none;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:10px 0 0}
+#v-diary .shr h2.sh{margin:0;font-size:18px}
+@media (min-width:1000px){#v-diary .shr{display:flex}}
 
 /* Gruppi e righe di valutazione */
 #v-diary .grp{padding:16px 18px 18px;border-top:1px solid var(--line);border-left:4px solid var(--gc,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--gc,transparent) 7%,transparent),transparent 55%)}
@@ -541,7 +542,7 @@ details.gbox>summary small{display:block;font-weight:400;color:var(--muted);font
 .dchint{display:none;text-align:center;color:var(--muted);font-size:13.5px;margin:10px 0 0}
 @media (hover:none) and (max-width:999px){.dchint{display:block}}
 .dchint a{color:var(--accent);font-weight:600;text-decoration:none;display:inline-block;padding:12px 8px;margin:-12px -8px}
-a[href="#guida/crisi/1"]{padding:13px 0;position:relative}
+p a[href="#guida/crisi/1"]{padding:13px 0;position:relative}
 /* Navigazione in basso */
 .dcbottom{display:flex;gap:10px;align-items:center;margin:8px 0 0}
 .dcbottom .tbtn{flex:1;justify-content:center;min-height:46px}
@@ -722,6 +723,62 @@ body.con-aggiornamento .saved{z-index:41}
   body.nobars #aggiornamento{bottom:calc(12px + env(safe-area-inset-bottom))}
   body.con-aggiornamento{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
 }
+/* Avviso Marea su una riga */
+.avviso-pian .wrap{display:flex;align-items:center;gap:6px;padding-top:4px;padding-bottom:4px}
+.avviso-pian .avviso-titolo{flex:1;min-width:0;font-size:14px;line-height:1.3}
+.avviso-pian .tbtn{flex:none;min-height:44px;min-width:56px;justify-content:center;padding:4px 14px;font-size:14.5px}
+.avviso-pian .chiudi{flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+
+/* ===== Diary card: pagina compatta ===== */
+#v-diary .days{padding:12px 2px 8px}
+#v-diary .day{border-color:transparent;box-shadow:0 1px 3px rgba(35,36,80,.1);padding:7px 4px 5px}
+#v-diary .day[aria-current="true"]{border-color:var(--accent)}
+#v-diary .dayhead{margin:8px 0 4px;gap:6px 8px}
+#v-diary .dayhead h2{font-size:18px;min-width:0;flex:1 1 auto;white-space:nowrap}
+#v-diary .seg{margin:0}
+#v-diary .seg button{padding:6px 8px;font-size:14px}
+.manca{display:flex;align-items:center;min-height:44px;color:var(--muted);font-size:14.5px;font-weight:600}
+.manca[hidden]{display:none}
+.manca button{font:inherit;color:var(--accent);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.manca.piccola{justify-content:center;font-size:13.5px;font-weight:400;margin:4px 0 0}
+.manca.piccola button{min-width:44px}
+#v-diary .card{border:0;margin:8px 0 14px}
+#v-diary .card>h3{font-size:20px;padding:12px 14px 6px;border-bottom:0;background:none}
+#v-diary .grp{padding:10px 10px 10px 10px;border-top:1px solid var(--line)}
+#v-diary .grp>.gt{margin-bottom:2px}
+#v-diary .emo .pad{padding-left:10px;padding-right:10px;border-left:4px solid var(--teal)}
+#v-diary .rrow{gap:2px 10px;padding:5px 0}
+#v-diary .rrow .rl{line-height:1.3}
+#v-diary .rrow.scala .rl{flex:1 1 100%}
+#v-diary .rrow.scala .opts{flex:1 1 100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#v-diary .rrow.scala .opt{width:100%;height:44px}
+#v-diary .rrow .opt.wide{height:44px}
+#v-diary .choice .opt{height:44px;min-width:56px}
+#v-diary .rrow .rl .hint{line-height:1.3;margin-bottom:2px}
+@media (min-width:760px){#v-diary .rrow.scala .rl{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}#v-diary .rrow.scala .rl .cap{display:inline;min-height:0}#v-diary .rrow.scala .rl .hint{flex-basis:100%;order:1}}
+#v-diary .care{margin:4px 0}
+#v-diary .legend{border-top:0;padding:8px 14px}
+#v-diary .fast{border:0}
+#v-diary .rrow.qui{border-radius:10px;outline:2px solid var(--accent);outline-offset:2px;background:color-mix(in srgb,var(--accent) 14%,transparent);animation:dcQui 1.8s ease-out forwards}
+@keyframes dcQui{0%,55%{outline-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}100%{outline-color:transparent;background:transparent}}
+@media (prefers-reduced-motion:reduce){#v-diary .rrow.qui{animation:none}}
+#v-diary .settimana{margin-top:28px;border-top:1px solid var(--line);padding-top:4px}
+#v-diary .settimana>h2{font-family:var(--serif);font-size:22px;font-weight:600;margin:12px 0 8px}
+#v-diary .settimana .card{margin:8px 0}
+#v-diary>.card.setup{margin:10px 0 2px}
+#v-diary details.setup>summary{min-height:48px;padding:10px 14px}
+.tbtn.contorno{background:transparent;border:1.5px solid var(--accent);color:var(--accent)}
+#dcPrintWrap{margin:12px 0 0}
+.storialink{text-align:center;font-size:14px;margin:10px 0 0}
+.storialink a{font-weight:600;text-decoration:none;display:inline-block;padding:12px 8px}
+/* Schermi stretti (320 px): le sei caselle restano di almeno 44 px */
+@media (max-width:350px){
+  #v-diary.wrap{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  #v-diary .grp{padding-left:4px;padding-right:4px}
+  #v-diary .emo .pad{padding-left:8px;padding-right:4px}
+  #v-diary .rrow.scala .opts{gap:2px}
+  #v-diary .dcbottom .tbtn{padding-left:6px;padding-right:6px;gap:4px;font-size:15px;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -765,8 +822,27 @@ body.con-aggiornamento .saved{z-index:41}
 <main class="wrap" id="v-diary" hidden>
 
   <div id="dcEnd" class="endweek" hidden></div>
-  <div id="dcPrintWrap" style="margin:0 0 12px"><button type="button" class="tbtn primary" id="dcPrintWeek" style="width:100%;min-height:48px;justify-content:center">⎙ Stampa la settimana</button></div>
+  <nav class="days" id="dcDays" aria-label="Giorni della settimana"></nav>
 
+  <div class="dayhead">
+    <h2 id="dcDayTitle"></h2>
+    <div class="seg" role="group" aria-label="Fascia oraria">
+      <button type="button" data-slot="m" aria-pressed="true">Mattina</button>
+      <button type="button" data-slot="p" aria-pressed="false">Pomeriggio</button>
+    </div>
+  </div>
+  <div class="manca" id="dcMissing" aria-live="polite" hidden></div>
+  <div class="slots" id="dcSlots"></div>
+
+  <div class="manca piccola" id="dcMissingBot" hidden></div>
+  <div class="dcbottom">
+    <button type="button" class="tbtn" id="dcPrev">← <span id="dcPrevLbl">Indietro</span></button>
+    <button type="button" class="tbtn" id="dcNext"><span id="dcNextLbl">Avanti</span> →</button>
+  </div>
+  <p class="dchint">Puoi anche scorrere col dito a destra o a sinistra.</p>
+
+  <section class="settimana" id="dcWeek" aria-labelledby="dcWeekT">
+    <h2 id="dcWeekT">La settimana</h2>
   <details class="card setup" id="dcSetup">
     <summary>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
@@ -814,23 +890,10 @@ body.con-aggiornamento .saved{z-index:41}
     </div>
   </details>
 
-  <nav class="days" id="dcDays" aria-label="Giorni della settimana"></nav>
+  <div id="dcPrintWrap"><button type="button" class="tbtn contorno" id="dcPrintWeek" style="width:100%;min-height:48px;justify-content:center">⎙ Stampa la settimana</button></div>
 
-  <div class="dayhead">
-    <h2 id="dcDayTitle"></h2>
-    <div class="seg" role="group" aria-label="Fascia oraria">
-      <button type="button" data-slot="m" aria-pressed="true">Mattina</button>
-      <button type="button" data-slot="p" aria-pressed="false">Pomeriggio</button>
-    </div>
-  </div>
-  <div class="slots" id="dcSlots"></div>
-
-  <div class="dcbottom">
-    <button type="button" class="tbtn" id="dcPrev">← <span id="dcPrevLbl">Indietro</span></button>
-    <button type="button" class="tbtn" id="dcNext"><span id="dcNextLbl">Avanti</span> →</button>
-  </div>
-  <p class="dchint">Puoi anche scorrere col dito a destra o a sinistra.</p>
-  <p class="dchint"><a href="#storia">Il mio andamento e le settimane passate →</a></p>
+    <p class="storialink"><a href="#storia">Il mio andamento e le settimane passate →</a></p>
+  </section>
 </main>
 
 <main class="wrap" id="v-crisi" hidden>
@@ -914,14 +977,14 @@ function opts(k,vals,wide){
 }
 function capFor(k){var v=get(k);return v===""?"":v+" = "+LEG[+v];}
 function rate(label,k,nota){
-  return '<div class="rrow"><div class="rl">'+esc(label)+(nota?'<span class="hint">'+esc(nota)+'</span>':'')+'<span class="cap" data-cap="'+k+'">'+capFor(k)+'</span></div>'+opts(k,[0,1,2,3,4,5])+'</div>';
+  return '<div class="rrow scala"><div class="rl">'+esc(label)+(nota?'<span class="hint">'+esc(nota)+'</span>':'')+'<span class="cap" data-cap="'+k+'">'+capFor(k)+'</span></div>'+opts(k,[0,1,2,3,4,5])+'</div>';
 }
 function yn(label,k){return '<div class="rrow"><div class="rl">'+esc(label)+'</div>'+opts(k,["Sì","No"],true)+'</div>';}
 
 var NOTA_INT="Quanto era forte la spinta a farlo, anche se non l’hai fatto";
 function slotHTML(d,s){
   var p="d"+d+"."+s+".", names=condNames(), h="";
-  h+='<section class="slot" data-slot="'+s+'"'+(cur.s===s?'':' hidden')+'><h2 class="sh">'+SLOTS[s]+'</h2>';
+  h+='<section class="slot" data-slot="'+s+'"'+(cur.s===s?'':' hidden')+'><div class="shr"><h2 class="sh">'+SLOTS[s]+'</h2><div class="manca" data-manca="'+s+'" aria-live="polite" hidden></div></div>';
   h+='<div class="card"><h3>Comportamenti</h3>';
   h+='<div class="grp c-rose"><div class="gt"><span class="dot"></span>Gesti autolesivi</div>'+rate("Intenzione",p+"aut_i",NOTA_INT)+yn("Azione",p+"aut_a")+'</div>';
   h+='<div class="grp c-lav"><div class="gt"><span class="dot"></span>Tentativi di suicidio</div>'+rate("Pensiero",p+"sui_p")+yn("Azione",p+"sui_a")+
@@ -978,7 +1041,7 @@ function renderDay(){
   $("dcDayTitle").textContent=dt?(GGL[dt.getDay()]+" "+dt.getDate()+" "+MESI[dt.getMonth()]):("Giorno "+(cur.d+1));
   $("dcSlots").innerHTML=slotHTML(cur.d,"m")+slotHTML(cur.d,"p");
   view().querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.slot===cur.s));});
-  renderNav();
+  renderNav(); renderMissing();
 }
 function wide(){return window.matchMedia("(min-width:1000px)").matches;}
 function renderNav(){
@@ -1023,7 +1086,7 @@ function renderEnd(){
     '<button type="button" class="tbtn primary" id="dcEndNew" style="flex:1;min-width:150px;min-height:48px;justify-content:center">↻ Inizia la nuova</button></div>';
 }
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&A&&!view().hidden)renderEnd();});
-function renderAll(){renderEnd();renderSetup();renderDays();renderDay();}
+function renderAll(){placeSetup();renderEnd();renderSetup();renderDays();renderDay();}
 
 /* ---------- Eventi (solo dentro la diary card) ---------- */
 document.addEventListener("click",function(ev){
@@ -1034,7 +1097,7 @@ document.addEventListener("click",function(ev){
     view().querySelectorAll('.opt[data-dk="'+k+'"]').forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.v===nv));});
     var c=view().querySelector('[data-cap="'+k+'"]'); if(c)c.textContent=capFor(k);
     var cr=view().querySelector('[data-care="'+k+'"]'); if(cr)cr.classList.toggle("on",+nv>=4&&nv!=="");
-    if(/^d\d/.test(k))renderDays();
+    if(/^d\d/.test(k)){renderDays();renderMissing();}
     if(nv!=="")advance(b);
     return;
   }
@@ -1044,14 +1107,55 @@ document.addEventListener("click",function(ev){
     for(var i=1;i<=4;i++){if(!get("c"+i).trim()){set("c"+i,sg.dataset.sugg);break;}}
     renderSetup(); renderDay(); return;
   }
+  var mb=ev.target.closest(".manca button"); if(mb){toMissing(mb.parentNode.dataset.manca||cur.s);return;}
   if(ev.target.closest("#dcPrintWeek")||ev.target.closest("#dcEndPrint")){A.printWeek();return;}
   if(ev.target.closest("#dcEndNew")){A.newWeek();return;}
   if(ev.target.closest("[data-open-setup]")){var s=$("dcSetup");s.open=true;s.scrollIntoView({behavior:"smooth"});return;}
 });
+/* ---------- Risposte mancanti: scale e Sì/No della mezza giornata aperta (le condotte solo se hanno un nome) ---------- */
+function emptyRows(s){
+  return [].filter.call(view().querySelectorAll('.slot[data-slot="'+s+'"] .rrow'),function(r){return !r.querySelector('.opt[aria-pressed="true"]');});
+}
+function fillMissing(box,s,nascosto){
+  box.hidden=nascosto; if(nascosto){box.textContent="";return;}
+  var n=emptyRows(s).length, tot=view().querySelectorAll('.slot[data-slot="'+s+'"] .rrow').length;
+  var stato=n===0?"ok":(n===tot?"zero":"parte");
+  var testo=stato==="ok"?"Tutto compilato":stato==="zero"?"Da compilare":(n===1?"Manca 1 risposta":"Mancano "+n+" risposte");
+  var el=box.firstElementChild, tag=stato==="parte"?"BUTTON":"SPAN";
+  if(!el||el.tagName!==tag){el=document.createElement(tag);if(tag==="BUTTON")el.type="button";box.textContent="";box.appendChild(el);}
+  if(el.textContent!==testo)el.textContent=testo;
+  box.dataset.stato=stato;
+}
+/* Sul telefono un conteggio per la mezza giornata aperta (sopra e in fondo); su computer uno accanto a ogni intestazione */
+function renderMissing(){
+  var dt=dayDate(cur.d), now=new Date(); now.setHours(0,0,0,0);
+  var futuro=!!dt&&dt>now, w=wide();
+  fillMissing($("dcMissing"),cur.s,futuro||w);
+  fillMissing($("dcMissingBot"),cur.s,futuro||w);
+  [].forEach.call(view().querySelectorAll("[data-manca]"),function(box){fillMissing(box,box.dataset.manca,futuro||!w);});
+}
+function toMissing(s){
+  var r=emptyRows(s)[0]; if(!r)return;
+  clearTimeout(advance.t);
+  var top=topH(), bot=window.innerHeight-botH();
+  window.scrollBy({top:r.getBoundingClientRect().top-(top+(bot-top)*0.3),behavior:smooth()});
+  [].forEach.call(view().querySelectorAll(".rrow.qui"),function(x){x.classList.remove("qui");});
+  void r.offsetWidth; r.classList.add("qui");
+  clearTimeout(toMissing.t); toMissing.t=setTimeout(function(){r.classList.remove("qui");},1800);
+  var b=r.querySelector(".opt"); if(b)b.focus({preventScroll:true});
+}
+/* «La mia settimana» resta in alto finché mancano nome, data di inizio o i nomi delle condotte.
+   Si sposta solo quando la pagina viene ridisegnata, mai mentre si sta scrivendo. */
+function placeSetup(){
+  var box=$("dcSetup"), daFare=!get("nome").trim()||!parseD(get("inizio"))||!condNames().some(Boolean);
+  if(box.contains(document.activeElement))return;
+  if(daFare)view().insertBefore(box,$("dcDays"));
+  else $("dcWeek").insertBefore(box,$("dcStrat"));
+}
 function showSlot(){
   view().querySelectorAll(".slot").forEach(function(x){x.hidden=x.dataset.slot!==cur.s;});
   view().querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.slot===cur.s));});
-  renderNav();
+  renderNav(); renderMissing();
 }
 document.addEventListener("input",function(ev){
   var el=ev.target; if(!el.dataset||!el.dataset.dk)return;
@@ -1095,7 +1199,7 @@ $("dcNext").onclick=function(){move(1);};
   view().addEventListener("touchcancel",function(){x0=null;},{passive:true});
 })();
 var wideMQ=window.matchMedia("(min-width:1000px)");
-if(wideMQ.addEventListener)wideMQ.addEventListener("change",renderNav);
+if(wideMQ.addEventListener)wideMQ.addEventListener("change",function(){renderNav();renderMissing();});
 
 /* ---------- Stampa ---------- */
 var full=[], colorPrint=false;
@@ -4342,15 +4446,15 @@ function avvisoPian(){
   try{if(localStorage.getItem(VISTO)!==null)return;}catch(e){}
   if(!top||document.querySelector(".avviso-dati, .avviso-pian")||!pianSalvate().length)return;
   function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e;}
-  var box=el("section","avviso-nuovo avviso-pian"), w=el("div","wrap"), az=el("div","avviso-azioni");
+  var box=el("section","avviso-nuovo avviso-pian"), w=el("div","wrap");
   box.setAttribute("aria-label","La Pianificazione ora è in Marea"); box.setAttribute("role","status");
   w.appendChild(el("p","avviso-titolo","La Pianificazione ora è in Marea"));
-  w.appendChild(el("p","avviso-testo","Quello che hai già scritto resta qui, da rileggere"+perQuanto()+". Se vuoi, puoi portarlo in Marea."));
-  var vedi=el("button","tbtn primary","Vedi e porta in Marea"), capito=el("button","tbtn","Ho capito");
+  var vedi=el("button","tbtn","Vedi"), capito=el("button","chiudi","×");
   vedi.type=capito.type="button";
+  capito.setAttribute("aria-label","Ho capito");
   vedi.addEventListener("click",function(){location.hash="#pian"; window.scrollTo(0,0);});
   capito.addEventListener("click",function(){try{localStorage.setItem(VISTO,"1");}catch(e){} box.remove();});
-  az.appendChild(vedi); az.appendChild(capito); w.appendChild(az); box.appendChild(w);
+  w.appendChild(vedi); w.appendChild(capito); box.appendChild(w);
   top.parentNode.insertBefore(box,top.nextSibling);
 }
 })();
@@ -4437,16 +4541,24 @@ dopo.addEventListener("click",function(){try{localStorage.setItem(CH,String(Date
 <script>
 /* ---------- Service worker e avviso «C’è una versione nuova» ---------- */
 /* VERSIONE_APP e VERSIONE in sw.js (lunario-vN) vanno cambiati insieme */
-var VERSIONE_APP=22;
+var VERSIONE_APP=23;
 if("serviceWorker" in navigator){window.addEventListener("load",function(){
   var reg=null, avviso=null, rimandato=false;
+  /* Testo scritto e non ancora aggiunto (i campi «Scrivine una tua», l'unico che non si salva mentre si scrive): ricaricando andrebbe perso.
+     I campi di una sezione non visibile non contano: tornandoci vengono comunque ridisegnati */
+  function bozza(){return [].filter.call(document.querySelectorAll("input[data-cnew]"),function(x){return x.offsetParent!==null&&x.value.trim()!=="";})[0]||null;}
+  document.addEventListener("input",function(){if(avviso&&!bozza())avviso.querySelector("p").textContent="C’è una versione nuova.";});
   function mostra(){
     if(rimandato)return;
     if(!avviso){
       avviso=document.createElement("div");avviso.id="aggiornamento";avviso.setAttribute("role","status");
       avviso.innerHTML='<p>C’è una versione nuova.</p><button type="button" class="tbtn primary">Ricarica</button><button type="button" class="tbtn">Più tardi</button>';
       var b=avviso.querySelectorAll("button");
-      b[0].onclick=function(){try{window.lunarioSalva();}catch(e){}location.reload();};
+      b[0].onclick=function(){
+        var d=bozza();
+        if(d){avviso.querySelector("p").textContent="Prima aggiungi o cancella quello che stavi scrivendo.";d.scrollIntoView({block:"center"});d.focus({preventScroll:true});return;}
+        try{window.lunarioSalva();}catch(e){}location.reload();
+      };
       b[1].onclick=function(){rimandato=true;avviso.hidden=true;document.body.classList.remove("con-aggiornamento");};
       document.body.appendChild(avviso);
     }
