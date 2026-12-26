@@ -32,7 +32,7 @@
 <style>
 @font-face{font-family:"Fraunces";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fraunces-600.woff2) format("woff2")}
 :root{
-  --bg:#F4F2F8; --surface:#FFFFFF; --surface2:#F8F6FB; --ink:#23243A; --muted:#5E5C72; --line:#DAD6E6;
+  --bg:#F1F1F9; --surface:#FFFFFF; --surface2:#F7F7FC; --ink:#20223C; --muted:#55576F; --line:#D8D9E8; --edge:#7C80A3; --luna:#E9C46A; --luna-tenue:#F8EBC4; --luna-bordo:#8A6210;
   --accent:#3D4A8F; --accent-ink:#FFFFFF;
   /* scale 0-5: percentuale di tinta e colore del numero per ogni gradino (contrasti verificati, almeno 4,5:1) */
   --sc1:34%;--sc2:50%;--sc3:66%;--sc4:83%;--sc5:100%;--tc1:#0B0D1A;--tc2:#0B0D1A;--tc3:#0B0D1A;--tc4:#0B0D1A;--tc5:#fff;--tc4c:#fff;
@@ -40,23 +40,23 @@
   --lav:#6A5A9C; --lav-bg:#ECE8F6;
   --sand:#9A6E2E; --sand-bg:#F4EBDB; --sand-tx:#7E5A22; --rose-tx:#A3434D;
   --teal:#2F6F6A; --teal-bg:#E1EFEC;
-  --zero:#8A847B;
+  --zero:#6F6A62;
   --shadow:0 1px 2px rgba(35,36,80,.07),0 4px 14px rgba(35,36,80,.08);
   --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --r:18px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#10142B; --surface:#181E3A; --surface2:#1E2546; --ink:#E8E6F2; --muted:#A9A8C2; --line:#2E3660;
-    --accent:#E6D7A8; --accent-ink:#1A1C33; --sc1:24%;--sc2:34%;--sc3:44%;--sc4:76%;--sc5:100%;--tc1:#fff;--tc2:#fff;--tc3:#fff;--tc4:#0B0D1A;--tc5:#0B0D1A;--tc4c:#0B0D1A;
+    --bg:#0C1029; --surface:#1C2350; --surface2:#171D45; --ink:#F0ECE2; --muted:#AEB0CE; --line:#2C3566; --edge:#666EA2; --luna:#E8D9A6; --luna-tenue:#5F5840; --luna-bordo:#E8D9A6;
+    --accent:#E8D9A6; --accent-ink:#0C1029; --sc1:24%;--sc2:34%;--sc3:44%;--sc4:76%;--sc5:100%;--tc1:#fff;--tc2:#fff;--tc3:#fff;--tc4:#0B0D1A;--tc5:#0B0D1A;--tc4c:#0B0D1A;
     --rose:#E08A92; --rose-bg:#3A2729; --lav:#A797D6; --lav-bg:#2E2A3D;
     --sand:#D3A65E; --sand-bg:#372E20; --sand-tx:#D3A65E; --rose-tx:#E08A92; --teal:#6DB3AB; --teal-bg:#1F3330; --zero:#9A948A;
     --shadow:none;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#10142B; --surface:#181E3A; --surface2:#1E2546; --ink:#E8E6F2; --muted:#A9A8C2; --line:#2E3660;
-  --accent:#E6D7A8; --accent-ink:#1A1C33; --sc1:24%;--sc2:34%;--sc3:44%;--sc4:76%;--sc5:100%;--tc1:#fff;--tc2:#fff;--tc3:#fff;--tc4:#0B0D1A;--tc5:#0B0D1A;--tc4c:#0B0D1A;
+  --bg:#0C1029; --surface:#1C2350; --surface2:#171D45; --ink:#F0ECE2; --muted:#AEB0CE; --line:#2C3566; --edge:#666EA2; --luna:#E8D9A6; --luna-tenue:#5F5840; --luna-bordo:#E8D9A6;
+  --accent:#E8D9A6; --accent-ink:#0C1029; --sc1:24%;--sc2:34%;--sc3:44%;--sc4:76%;--sc5:100%;--tc1:#fff;--tc2:#fff;--tc3:#fff;--tc4:#0B0D1A;--tc5:#0B0D1A;--tc4c:#0B0D1A;
   --rose:#E08A92; --rose-bg:#3A2729; --lav:#A797D6; --lav-bg:#2E2A3D;
   --sand:#D3A65E; --sand-bg:#372E20; --sand-tx:#D3A65E; --rose-tx:#E08A92; --teal:#6DB3AB; --teal-bg:#1F3330; --zero:#9A948A;
   --shadow:none;
@@ -435,103 +435,21 @@ details.gbox>summary small{display:block;font-weight:400;color:var(--muted);font
 #v-diary .chip{border:1px dashed var(--sand-tx);color:var(--sand-tx);background:transparent;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:44px}
 #v-diary .chip:disabled{opacity:.35;cursor:default}
 
-/* Giorni */
-#v-diary .days{position:relative;display:flex;gap:6px;overflow-x:auto;padding:12px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#v-diary .days::-webkit-scrollbar{display:none}
-#v-diary .day{flex:1 0 64px;min-width:64px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 4px 6px;text-align:center;cursor:pointer;position:relative}
-#v-diary .day b{display:block;font-size:15px}
-#v-diary .day span{display:block;font-size:12.5px;color:var(--muted)}
-#v-diary .day i{display:block;margin:5px auto 0;width:22px;height:5px;border-radius:3px;background:var(--line)}
-#v-diary .day i.half{background:linear-gradient(90deg,var(--accent) 50%,var(--line) 50%)}
-#v-diary .day i.full{background:var(--accent)}
-#v-diary .day.today::after{content:"oggi";position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:10.5px;background:var(--ink);color:var(--bg);padding:1px 6px;border-radius:999px}
-#v-diary .day[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-#v-diary .day[aria-current="true"] span{color:inherit;opacity:.85}
-#v-diary .day[aria-current="true"] i{background:color-mix(in srgb,var(--accent-ink) 35%,transparent)}
-#v-diary .day[aria-current="true"] i.full,#v-diary .day[aria-current="true"] i.half{background:var(--accent-ink)}
-
-#v-diary .dayhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 8px}
-#v-diary .dayhead h2{margin:0;font-family:var(--serif);font-size:24px;font-weight:600;flex:1;min-width:200px}
-#v-diary .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
-#v-diary .seg button{border:0;background:transparent;border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer;font-weight:600;color:var(--muted)}
-#v-diary .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-
-#v-diary .fast{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px;cursor:pointer;user-select:none}
-#v-diary .fast .sw{width:46px;height:28px;border-radius:999px;background:var(--line);box-shadow:inset 0 0 0 1.5px var(--muted);position:relative;flex:none;transition:background .2s}
-#v-diary .fast .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
-#v-diary .fast[aria-checked="true"] .sw{background:var(--accent);box-shadow:none}
-#v-diary .fast[aria-checked="true"] .sw::after{left:21px}
-#v-diary .fast small{display:block;color:var(--muted);font-size:13px}
-
-#v-diary .slots{display:grid;grid-template-columns:1fr;gap:0 24px}
-#v-diary .slot[hidden]{display:none}
-@media (min-width:1000px){
-  #v-diary .slots{grid-template-columns:1fr 1fr}
-  #v-diary .slot[hidden]{display:block}
-  #v-diary .seg{display:none}
-}
-#v-diary .shr{display:none;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:10px 0 0}
-#v-diary .shr h2.sh{margin:0;font-size:18px}
-@media (min-width:1000px){#v-diary .shr{display:flex}}
-
-/* Gruppi e righe di valutazione */
-#v-diary .grp{padding:16px 18px 18px;border-top:1px solid var(--line);border-left:4px solid var(--gc,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--gc,transparent) 7%,transparent),transparent 55%)}
-#v-diary .c-rose{--gc:var(--rose)}#v-diary .c-lav{--gc:var(--lav)}#v-diary .c-sand{--gc:var(--sand)}
-#v-diary .grp:first-of-type{border-top:0}
-#v-diary .grp>.gt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16.5px;margin-bottom:8px}
-#v-diary .grp>.gt .dot{width:10px;height:10px;border-radius:50%;flex:none}
-#v-diary .c-rose .dot{background:var(--rose)} #v-diary .c-lav .dot{background:var(--lav)} #v-diary .c-sand .dot{background:var(--sand)} #v-diary .c-teal .dot{background:var(--teal)}
-#v-diary .rrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0}
-#v-diary .rrow .rl{flex:1 1 120px;min-width:110px;font-size:15px;font-weight:600}
-#v-diary .rrow .rl .cap{display:block;font-size:13px;color:var(--muted);min-height:1.2em;font-weight:400}
-#v-diary .opts{display:flex;gap:6px;flex-wrap:nowrap}
-#v-diary .opt{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:650;font-size:16px;padding:0;touch-action:manipulation}
-#v-diary .opt.wide{width:64px}
-@media (max-width:360px){#v-diary .opt{width:38px;height:40px}#v-diary .opt.wide{width:58px}}
-/* mouse: più compatti; touch: grandi, facili da toccare */
-@media (hover:hover) and (pointer:fine){#v-diary .opt{width:38px;height:38px;font-size:15px}#v-diary .opt.wide{width:56px}#v-diary .opt:hover{border-color:var(--ink)}}
-@media (hover:none),(pointer:coarse){
-  #v-diary .opt{width:48px;height:48px;font-size:18px;border-radius:12px}#v-diary .opt.wide{width:70px}
-  #v-diary .rrow .rl{font-size:16.5px}#v-diary .rrow .rl .cap{font-size:14px}
-    #v-diary .seg button{min-height:44px}
-}
-@media (max-width:370px){#v-diary .opt{width:42px;height:46px}#v-diary .opt.wide{width:62px}}
-#v-diary .rrow .rl .hint{display:block;font-size:13px;line-height:1.35;color:var(--muted);font-weight:400}
-/* Telefono: la scritta «3 = piuttosto forte» sta accanto al nome, così ogni riga è più bassa */
-@media (max-width:759px){#v-diary .rrow{gap:6px 10px;padding:8px 0}#v-diary .rrow .rl{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}#v-diary .rrow .rl .cap{display:inline;min-height:0}#v-diary .rrow .rl .hint{flex-basis:100%;order:1}}
-/* Schermi stretti (320 px): la fila 0-5 resta una sola e ci sta nella scheda */
-@media (max-width:350px){#v-diary .opts{gap:3px}#v-diary .grp{padding-left:6px;padding-right:5px}#v-diary .emo .pad{padding-left:7px;padding-right:7px}}
-#v-diary .opt[aria-pressed="true"]{color:#fff;border-color:transparent}
-#v-diary .c-rose .opt[aria-pressed="true"]{background:var(--rose)}
-#v-diary .c-lav .opt[aria-pressed="true"]{background:var(--lav)}
-#v-diary .c-sand .opt[aria-pressed="true"]{background:var(--sand)}
-#v-diary .c-teal .opt[aria-pressed="true"]{background:var(--teal)}
-#v-diary .opt[data-v="0"][aria-pressed="true"],#v-diary .opt[data-v="No"][aria-pressed="true"]{background:var(--zero)!important}
-:root[data-theme="dark"] #v-diary .opt[aria-pressed="true"]{color:#111}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #v-diary .opt[aria-pressed="true"]{color:#111}}
-/* Scale 0-5 colorate per intensità: la tinta è quella della sezione (--gc, come nel foglio stampato), sempre più piena da 1 a 5 */
-:is(#v-diary,#v-crisi) .opt:is([data-dk],[data-int]){--g:var(--gc,var(--accent));transition:background-color .15s,color .15s,box-shadow .15s}
-@media (prefers-reduced-motion:reduce){:is(#v-diary,#v-crisi) .opt:is([data-dk],[data-int]){transition:none}}
-:is(#v-diary,#v-crisi) .opt:is([data-dk],[data-int])[data-v="1"]{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--g) var(--sc1),var(--surface2))}
-:is(#v-diary,#v-crisi) .opt:is([data-dk],[data-int])[data-v="2"]{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--g) var(--sc2),var(--surface2))}
-:is(#v-diary,#v-crisi) .opt:is([data-dk],[data-int])[data-v="3"]{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--g) var(--sc3),var(--surface2))}
-:is(#v-diary,#v-crisi) .opt:is([data-dk],[data-int])[data-v="4"]{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--g) var(--sc4),var(--surface2))}
-:is(#v-diary,#v-crisi) .opt:is([data-dk],[data-int])[data-v="5"]{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--g) var(--sc5),var(--surface2))}
-:is(#v-diary,#v-crisi) .opt:is([data-dk],[data-int])[data-v="1"][aria-pressed="true"]{background:color-mix(in srgb,var(--g) var(--sc1),var(--surface2));color:var(--tc1);box-shadow:none;border-color:transparent;outline:2px solid var(--ink);outline-offset:2px;font-weight:800}
-:is(#v-diary,#v-crisi) .opt:is([data-dk],[data-int])[data-v="2"][aria-pressed="true"]{background:color-mix(in srgb,var(--g) var(--sc2),var(--surface2));color:var(--tc2);box-shadow:none;border-color:transparent;outline:2px solid var(--ink);outline-offset:2px;font-weight:800}
-:is(#v-diary,#v-crisi) .opt:is([data-dk],[data-int])[data-v="3"][aria-pressed="true"]{background:color-mix(in srgb,var(--g) var(--sc3),var(--surface2));color:var(--tc3);box-shadow:none;border-color:transparent;outline:2px solid var(--ink);outline-offset:2px;font-weight:800}
-:is(#v-diary,#v-crisi) .opt:is([data-dk],[data-int])[data-v="4"][aria-pressed="true"]{background:color-mix(in srgb,var(--g) var(--sc4),var(--surface2));color:var(--tc4);box-shadow:none;border-color:transparent;outline:2px solid var(--ink);outline-offset:2px;font-weight:800}
-:is(#v-diary,#v-crisi) .opt:is([data-dk],[data-int])[data-v="5"][aria-pressed="true"]{background:color-mix(in srgb,var(--g) var(--sc5),var(--surface2));color:var(--tc5);box-shadow:none;border-color:transparent;outline:2px solid var(--ink);outline-offset:2px;font-weight:800}
+/* Scale 0-5 della Scheda Crisi */
+#v-crisi .opt:is([data-dk],[data-int]){--g:var(--gc,var(--accent));transition:background-color .15s,color .15s,box-shadow .15s}
+@media (prefers-reduced-motion:reduce){#v-crisi .opt:is([data-dk],[data-int]){transition:none}}
+#v-crisi .opt:is([data-dk],[data-int])[data-v="1"]{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--g) var(--sc1),var(--surface2))}
+#v-crisi .opt:is([data-dk],[data-int])[data-v="2"]{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--g) var(--sc2),var(--surface2))}
+#v-crisi .opt:is([data-dk],[data-int])[data-v="3"]{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--g) var(--sc3),var(--surface2))}
+#v-crisi .opt:is([data-dk],[data-int])[data-v="4"]{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--g) var(--sc4),var(--surface2))}
+#v-crisi .opt:is([data-dk],[data-int])[data-v="5"]{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--g) var(--sc5),var(--surface2))}
+#v-crisi .opt:is([data-dk],[data-int])[data-v="1"][aria-pressed="true"]{background:color-mix(in srgb,var(--g) var(--sc1),var(--surface2));color:var(--tc1);box-shadow:none;border-color:transparent;outline:2px solid var(--ink);outline-offset:2px;font-weight:800}
+#v-crisi .opt:is([data-dk],[data-int])[data-v="2"][aria-pressed="true"]{background:color-mix(in srgb,var(--g) var(--sc2),var(--surface2));color:var(--tc2);box-shadow:none;border-color:transparent;outline:2px solid var(--ink);outline-offset:2px;font-weight:800}
+#v-crisi .opt:is([data-dk],[data-int])[data-v="3"][aria-pressed="true"]{background:color-mix(in srgb,var(--g) var(--sc3),var(--surface2));color:var(--tc3);box-shadow:none;border-color:transparent;outline:2px solid var(--ink);outline-offset:2px;font-weight:800}
+#v-crisi .opt:is([data-dk],[data-int])[data-v="4"][aria-pressed="true"]{background:color-mix(in srgb,var(--g) var(--sc4),var(--surface2));color:var(--tc4);box-shadow:none;border-color:transparent;outline:2px solid var(--ink);outline-offset:2px;font-weight:800}
+#v-crisi .opt:is([data-dk],[data-int])[data-v="5"][aria-pressed="true"]{background:color-mix(in srgb,var(--g) var(--sc5),var(--surface2));color:var(--tc5);box-shadow:none;border-color:transparent;outline:2px solid var(--ink);outline-offset:2px;font-weight:800}
 #v-crisi .opt[data-int][data-v="4"][aria-pressed="true"]{color:var(--tc4c)}
-.opt:focus-visible,:is(#v-diary,#v-crisi) .opt[data-v][aria-pressed]:focus-visible{outline-offset:5px}
-#v-diary .emo .rrow{border-top:1px dashed var(--line)}
-#v-diary .emo .rrow:first-child{border-top:0}
-#v-diary .legend{font-size:13px;color:var(--muted);padding:10px 16px;background:var(--surface2);border-top:1px solid var(--line)}
-#v-diary .care{display:none;margin:6px 0 2px;padding:10px 12px;border-radius:10px;background:var(--lav-bg);font-size:14px}
-#v-diary .care.on{display:block}
-#v-diary .empty-cond{font-size:14px;color:var(--muted);padding:12px 16px;border-top:1px solid var(--line)}
-#v-diary .linkbtn{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0;font-size:inherit}
-#v-diary .choice .opt{width:auto;padding:0 14px}
+.opt:focus-visible,#v-crisi .opt[data-v][aria-pressed]:focus-visible{outline-offset:5px}
 
 /* Cambio di fascia o giorno con il dito */
 #v-diary .slots.swl{animation:dcSwL .24s ease-out}
@@ -729,55 +647,151 @@ body.con-aggiornamento .saved{z-index:41}
 .avviso-pian .tbtn{flex:none;min-height:44px;min-width:56px;justify-content:center;padding:4px 14px;font-size:14.5px}
 .avviso-pian .chiudi{flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
 
-/* ===== Diary card: pagina compatta ===== */
-#v-diary .days{padding:12px 2px 8px}
-#v-diary .day{border-color:transparent;box-shadow:0 1px 3px rgba(35,36,80,.1);padding:7px 4px 5px}
-#v-diary .day[aria-current="true"]{border-color:var(--accent)}
-#v-diary .dayhead{margin:8px 0 4px;gap:6px 8px}
-#v-diary .dayhead h2{font-size:18px;min-width:0;flex:1 1 auto;white-space:nowrap}
-#v-diary .seg{margin:0}
-#v-diary .seg button{padding:6px 8px;font-size:14px}
-.manca{display:flex;align-items:center;min-height:44px;color:var(--muted);font-size:14.5px;font-weight:600}
+/* ===== Diary card: la settimana in sette lune, domande sullo sfondo, superficie solo ai comandi ===== */
+/* intestazione: comandi senza cerchio (l'uscita rapida conserva il fondo, così copre quello che le scorre sotto) */
+.esci{border:0;border-radius:12px;background:var(--bg);color:var(--ink)}
+@media (max-width:759px){#btnMenu{border:0;background:transparent}}
+.top{border-bottom-color:transparent}
+body.compact .top{border-bottom-color:var(--line)}
+body[data-view="diary"] .brand .luna{display:none}
+body[data-view="diary"] .brand{font-size:17px;color:var(--muted)}
+body[data-view="diary"] #cielo{display:none}
+@media (min-width:1000px){body[data-view="diary"] .top .wrap{max-width:936px}}
+/* cinque colonne uguali con lo stesso margine ai due lati; col testo ingrandito una colonna si allarga invece di tagliare la parola */
+@media (max-width:759px){
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(min-content,1fr));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .tabbar button{min-width:auto;font-size:12px;letter-spacing:0}
+  .tabbar button span{max-width:none;white-space:normal;overflow:visible;text-align:center;line-height:1.15}
+}
+
+#v-diary.wrap{max-width:936px;font-size:15px}
+#v-diary .giorno{margin:8px 0 0;font-family:var(--serif);font-size:29px;line-height:1.25;font-weight:600}
+#v-diary .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:420px;margin:12px 0 0}
+#v-diary .day{border:0;background:none;padding:0;min-height:80px;display:flex;flex-direction:column;align-items:center;cursor:pointer;color:var(--muted);font-size:13px;line-height:1.23;border-radius:14px}
+#v-diary .day b{font-weight:600}
+#v-diary .day svg{width:33px;height:33px;margin:8px 0 7px;border-radius:50%;overflow:visible}
+#v-diary .day .disco{fill:var(--surface);stroke:var(--edge);stroke-width:1.5}
+#v-diary .day .meta-l{fill:transparent}
+/* piena: oro e contorno continuo; in parte: oro a metà intensità e contorno tratteggiato (si distingue anche senza colore) */
+#v-diary .day .meta-l.full{fill:var(--luna);stroke:var(--luna-bordo);stroke-width:1.5}
+#v-diary .day .meta-l.half{fill:var(--luna-tenue);stroke:var(--luna-bordo);stroke-width:1.5;stroke-dasharray:2.4 2}
+#v-diary .day .meta-l.accendi{animation:dcAccendi .4s ease-out}
+@keyframes dcAccendi{from{fill:var(--surface)}}
+@media (prefers-reduced-motion:reduce){#v-diary .day .meta-l.accendi{animation:none}}
+#v-diary .day[aria-current="true"]{color:var(--ink)}
+#v-diary .day[aria-current="true"] svg{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+#v-diary .day .num{min-width:24px;padding:0 4px;border-radius:999px;font-variant-numeric:tabular-nums}
+#v-diary .day.today b{color:var(--ink);font-weight:700}
+#v-diary .day.today .num{background:var(--ink);color:var(--bg);font-weight:700}
+#v-diary .day:focus-visible{outline:none}
+#v-diary .day:focus-visible svg{outline:2px solid var(--accent);outline-offset:7px}
+#v-diary button:active,#v-diary .fast:active{opacity:.7}
+
+#v-diary .seg{display:flex;background:var(--surface);border:1px solid var(--edge);border-radius:999px;padding:3px;margin:12px 0 0}
+#v-diary .seg button{flex:1;border:0;background:transparent;border-radius:999px;min-height:44px;cursor:pointer;font-size:15px;font-weight:600;color:var(--muted)}
+#v-diary .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+#v-diary .slots{display:grid;grid-template-columns:1fr;gap:0 48px}
+#v-diary .slot[hidden]{display:none}
+#v-diary .shr{display:none}
+@media (min-width:1000px){
+  #v-diary .slots{grid-template-columns:1fr 1fr}
+  #v-diary .slot[hidden]{display:block}
+  #v-diary .seg{display:none}
+  #v-diary .shr{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin:16px 0 8px}
+  #v-diary .shr h2.sh{margin:0;font-family:var(--serif);font-size:22px;font-weight:600}
+}
+.manca{display:flex;align-items:center;min-height:44px;color:var(--muted);font-size:15px}
 .manca[hidden]{display:none}
 .manca button{font:inherit;color:var(--accent);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.manca.piccola{justify-content:center;font-size:13.5px;font-weight:400;margin:4px 0 0}
-.manca.piccola button{min-width:44px}
-#v-diary .card{border:0;margin:8px 0 14px}
-#v-diary .card>h3{font-size:20px;padding:12px 14px 6px;border-bottom:0;background:none}
-#v-diary .grp{padding:10px 10px 10px 10px;border-top:1px solid var(--line)}
-#v-diary .grp>.gt{margin-bottom:2px}
-#v-diary .emo .pad{padding-left:10px;padding-right:10px;border-left:4px solid var(--teal)}
-#v-diary .rrow{gap:2px 10px;padding:5px 0}
-#v-diary .rrow .rl{line-height:1.3}
-#v-diary .rrow.scala .rl{flex:1 1 100%}
-#v-diary .rrow.scala .opts{flex:1 1 100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-#v-diary .rrow.scala .opt{width:100%;height:44px}
-#v-diary .rrow .opt.wide{height:44px}
-#v-diary .choice .opt{height:44px;min-width:56px}
-#v-diary .rrow .rl .hint{line-height:1.3;margin-bottom:2px}
-@media (min-width:760px){#v-diary .rrow.scala .rl{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}#v-diary .rrow.scala .rl .cap{display:inline;min-height:0}#v-diary .rrow.scala .rl .hint{flex-basis:100%;order:1}}
-#v-diary .care{margin:4px 0}
-#v-diary .legend{border-top:0;padding:8px 14px}
-#v-diary .fast{border:0}
-#v-diary .rrow.qui{border-radius:10px;outline:2px solid var(--accent);outline-offset:2px;background:color-mix(in srgb,var(--accent) 14%,transparent);animation:dcQui 1.8s ease-out forwards}
-@keyframes dcQui{0%,55%{outline-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}100%{outline-color:transparent;background:transparent}}
+.manca.piccola{justify-content:center;margin:4px 0 0}
+
+#v-diary .blocco{margin:0 0 32px}
+#v-diary .blocco>h3{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.28}
+#v-diary .grp{margin-top:12px}
+#v-diary .grp+.grp{margin-top:24px}
+#v-diary .c-rose{--gc:var(--rose);--sul:#fff}#v-diary .c-lav{--gc:var(--lav);--sul:#fff}#v-diary .c-sand{--gc:var(--sand-tx);--sul:#fff}#v-diary .c-teal{--gc:var(--teal);--sul:#fff}
+:root[data-theme="dark"] #v-diary :is(.c-rose,.c-lav,.c-sand,.c-teal){--sul:#0C1029}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #v-diary :is(.c-rose,.c-lav,.c-sand,.c-teal){--sul:#0C1029}}
+#v-diary .gt{display:flex;align-items:center;gap:10px;font-weight:650;font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+#v-diary .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--gc)}
+#v-diary .rrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:8px 0}
+#v-diary .rl{flex:1 1 0;min-width:0;font-size:15px;line-height:1.35}
+#v-diary .rrow.scala .rl{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+#v-diary .rl .cap{margin-left:auto;font-size:13px;color:var(--ink)}
+#v-diary .rl .hint{flex-basis:100%;order:1;margin:0;font-size:13px;line-height:1.38;color:var(--muted)}
+
+/* comandi a parti: scala 0-5 e Sì/No */
+#v-diary .opts{display:grid;gap:0;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--surface);border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+#v-diary .rrow.scala .opts{flex:1 1 100%}
+#v-diary .rrow .opts:has(.wide){flex:none;width:146px}
+#v-diary .choice{display:inline-grid;min-width:146px}
+#v-diary .opt{width:100%;height:46px;min-width:0;border:0;border-radius:0;background:transparent;padding:0;cursor:pointer;font-size:17px;touch-action:manipulation;transition:background-color .15s}
+#v-diary .opt+.opt{border-left:1px solid var(--line)}
+#v-diary .opt.wide{font-size:15px}
+@media (hover:hover){#v-diary .opt[aria-pressed="false"]:hover{background:color-mix(in srgb,var(--gc,var(--accent)) 14%,transparent)}}
+#v-diary .rrow.scala .opt:has(~ .opt[aria-pressed="true"]){background:color-mix(in srgb,var(--gc) 26%,var(--surface))}
+#v-diary .opt[aria-pressed="true"]{background:var(--gc);color:var(--sul);font-weight:800}
+#v-diary .opt[data-v="0"][aria-pressed="true"],#v-diary .opt[data-v="No"][aria-pressed="true"]{background:var(--zero);color:var(--bg)}
+#v-diary .opt:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+#v-diary .choice .opt{--gc:var(--accent);--sul:var(--accent-ink)}
+@media (prefers-reduced-motion:reduce){#v-diary .opt{transition:none}}
+
+#v-diary .aggiungi{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin-top:24px;padding:8px 14px;background:none;border:1px dashed var(--edge);border-radius:16px;color:var(--accent);font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+#v-diary .aggiungi span{font-size:22px;line-height:1;font-weight:400}
+#v-diary .legenda{margin:4px 0;font-size:13px;line-height:1.38;color:var(--muted)}
+#v-diary .care{display:none;margin:4px 0;padding:10px 12px;border-radius:10px;background:var(--lav-bg);font-size:15px}
+#v-diary .care.on{display:block}
+#v-diary .fast{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:16px;padding:12px 14px;margin:12px 0 16px;cursor:pointer;user-select:none}
+#v-diary .fast b{font-weight:600}
+#v-diary .fast small{display:block;color:var(--muted);font-size:13px}
+#v-diary .fast .sw{width:46px;height:28px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--edge);position:relative;flex:none;transition:background .2s}
+#v-diary .fast .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--muted);transition:left .2s}
+#v-diary .fast[aria-checked="true"] .sw{background:var(--accent);box-shadow:none}
+#v-diary .fast[aria-checked="true"] .sw::after{left:21px;background:var(--accent-ink)}
+#v-diary textarea,#v-diary input[type=text]{background:var(--surface);border:1px solid var(--edge);border-radius:10px}
+#v-diary textarea.short{min-height:70px}
+#v-diary .linkbtn{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0;font-size:inherit}
+#v-diary .rrow.qui{border-radius:10px;outline:2px solid var(--accent);outline-offset:3px;animation:dcQui 1.8s ease-out forwards}
+@keyframes dcQui{0%,55%{outline-color:var(--accent)}100%{outline-color:transparent}}
 @media (prefers-reduced-motion:reduce){#v-diary .rrow.qui{animation:none}}
-#v-diary .settimana{margin-top:28px;border-top:1px solid var(--line);padding-top:4px}
-#v-diary .settimana>h2{font-family:var(--serif);font-size:22px;font-weight:600;margin:12px 0 8px}
-#v-diary .settimana .card{margin:8px 0}
-#v-diary>.card.setup{margin:10px 0 2px}
-#v-diary details.setup>summary{min-height:48px;padding:10px 14px}
+
+#v-diary .dcbottom .tbtn{border:1px solid var(--edge);font-size:15px}
+#v-diary .dcbottom .tbtn:disabled{opacity:.4}
+#v-diary .endweek{border:0;border-radius:16px;margin:8px 0 14px}
+#v-diary .settimana{margin-top:40px;border-top:1px solid var(--line);padding-top:8px}
+#v-diary .settimana>h2{font-family:var(--serif);font-size:22px;font-weight:600;margin:16px 0 12px}
+#v-diary .settimana .card{margin:8px 0;border:0;box-shadow:none;border-radius:16px}
+#v-diary details.setup>summary{min-height:64px;padding:10px 14px;font-size:17px}
+#v-diary details.setup>summary .sub{display:block;font-size:13px}
+#v-diary .settimana .pad{font-size:15px}
+#v-diary .settimana .field>label,#v-diary .settimana .field>.lab{font-size:15px}
+#v-diary .settimana .hint{font-size:13px}
+#v-diary .settimana .pad input[type=text],#v-diary .settimana textarea{background:var(--surface2)}
+#v-diary .cond-row .n{background:none;color:var(--muted)}
 .tbtn.contorno{background:transparent;border:1.5px solid var(--accent);color:var(--accent)}
-#dcPrintWrap{margin:12px 0 0}
-.storialink{text-align:center;font-size:14px;margin:10px 0 0}
+#dcPrintWrap{margin:16px 0 0}
+.storialink{text-align:center;font-size:15px;margin:12px 0 0}
 .storialink a{font-weight:600;text-decoration:none;display:inline-block;padding:12px 8px}
-/* Schermi stretti (320 px): le sei caselle restano di almeno 44 px */
+.avviso-riga{display:flex;align-items:center;gap:10px;margin:-6px 0}
+.avviso-riga .avviso-titolo{flex:1;min-width:0}
+.avviso-riga .linkbtn{flex:none;min-width:44px;min-height:44px;font-size:15px}
+.avviso-azioni[hidden]{display:none}
+/* finestra «condotta da osservare» */
+.sheet .esempi{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.sheet .esempi button{min-height:44px;padding:6px 14px;border:1px solid var(--edge);border-radius:999px;background:transparent;font-size:15px;cursor:pointer}
+.sheet .esempi button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sheet label.lab{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
+.sheet #nc_nome{border-color:var(--edge)}.sheet .tbtn:disabled{opacity:.45}
+.sheet .acts.fisse{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));margin:8px 0 calc(-18px - env(safe-area-inset-bottom));padding:12px 0 calc(18px + env(safe-area-inset-bottom));background:var(--surface)}
+.nomefoglio{max-width:360px;margin:0 0 12px}
+/* Schermi stretti (320 px): lune e sei parti restano di almeno 44 px */
 @media (max-width:350px){
   #v-diary.wrap{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
-  #v-diary .grp{padding-left:4px;padding-right:4px}
-  #v-diary .emo .pad{padding-left:8px;padding-right:4px}
-  #v-diary .rrow.scala .opts{gap:2px}
-  #v-diary .dcbottom .tbtn{padding-left:6px;padding-right:6px;gap:4px;font-size:15px;white-space:nowrap}
+  #v-diary .days{margin-left:-6px;margin-right:-6px}
+  #v-diary .day svg{width:29px;height:29px;margin:10px 0 9px}
+  #v-diary .dcbottom .tbtn{padding-left:6px;padding-right:6px;white-space:nowrap}
+  .tabbar button{font-size:11px}
+  .tabbar i{width:50px}
 }
 </style>
 </head>
@@ -822,24 +836,20 @@ body.con-aggiornamento .saved{z-index:41}
 <main class="wrap" id="v-diary" hidden>
 
   <div id="dcEnd" class="endweek" hidden></div>
+  <h2 class="giorno" id="dcDayTitle"></h2>
   <nav class="days" id="dcDays" aria-label="Giorni della settimana"></nav>
-
-  <div class="dayhead">
-    <h2 id="dcDayTitle"></h2>
-    <div class="seg" role="group" aria-label="Fascia oraria">
-      <button type="button" data-slot="m" aria-pressed="true">Mattina</button>
-      <button type="button" data-slot="p" aria-pressed="false">Pomeriggio</button>
-    </div>
+  <div class="seg" role="group" aria-label="Fascia oraria">
+    <button type="button" data-slot="m" aria-pressed="true">Mattina</button>
+    <button type="button" data-slot="p" aria-pressed="false">Pomeriggio</button>
   </div>
   <div class="manca" id="dcMissing" aria-live="polite" hidden></div>
   <div class="slots" id="dcSlots"></div>
 
   <div class="manca piccola" id="dcMissingBot" hidden></div>
   <div class="dcbottom">
-    <button type="button" class="tbtn" id="dcPrev">← <span id="dcPrevLbl">Indietro</span></button>
-    <button type="button" class="tbtn" id="dcNext"><span id="dcNextLbl">Avanti</span> →</button>
+    <button type="button" class="tbtn" id="dcPrev"><span id="dcPrevLbl">Indietro</span></button>
+    <button type="button" class="tbtn" id="dcNext"><span id="dcNextLbl">Avanti</span></button>
   </div>
-  <p class="dchint">Puoi anche scorrere col dito a destra o a sinistra.</p>
 
   <section class="settimana" id="dcWeek" aria-labelledby="dcWeekT">
     <h2 id="dcWeekT">La settimana</h2>
@@ -852,19 +862,18 @@ body.con-aggiornamento .saved{z-index:41}
     <div class="pad">
       <div class="grid2">
         <div class="field"><label for="dc_nome">Nome</label><input type="text" id="dc_nome" data-dk="nome" autocomplete="off"></div>
-        <div class="field"><div class="lab">Settimana</div><p id="dc_inizio" class="weektxt" style="margin:0;font-weight:600"></p><p class="hint" style="margin:4px 0 0">Da venerdì a giovedì: cambia da sola con «Nuova settimana».</p></div>
+        <div class="field"><div class="lab">Settimana</div><p id="dc_inizio" class="weektxt" style="margin:0;font-weight:600"></p><p class="hint" style="margin:4px 0 0">Cambia da sola con «Nuova settimana».</p></div>
       </div>
 
       <div class="field">
         <div class="lab">Le mie condotte da osservare</div>
-        <p class="hint">Scrivi tu i comportamenti che riconosci come problematici per te (fino a 4). Ognuno diventa una colonna della scheda per tutta la settimana. Se vuoi, tocca un esempio per inserirlo.</p>
+        <p class="hint">Fino a 4. Qui puoi correggere o cancellare i nomi.</p>
         <div class="cond-list">
           <div class="cond-row"><span class="n">1</span><input type="text" data-dk="c1" placeholder="es. Evitamento" autocomplete="off" maxlength="40"></div>
           <div class="cond-row"><span class="n">2</span><input type="text" data-dk="c2" placeholder="Condotta 2 (facoltativa)" autocomplete="off" maxlength="40"></div>
           <div class="cond-row"><span class="n">3</span><input type="text" data-dk="c3" placeholder="Condotta 3 (facoltativa)" autocomplete="off" maxlength="40"></div>
           <div class="cond-row"><span class="n">4</span><input type="text" data-dk="c4" placeholder="Condotta 4 (facoltativa)" autocomplete="off" maxlength="40"></div>
         </div>
-        <div class="sugg" id="dcSugg"></div>
       </div>
 
       <div class="grid2">
@@ -890,9 +899,9 @@ body.con-aggiornamento .saved{z-index:41}
     </div>
   </details>
 
-  <div id="dcPrintWrap"><button type="button" class="tbtn contorno" id="dcPrintWeek" style="width:100%;min-height:48px;justify-content:center">⎙ Stampa la settimana</button></div>
+  <div id="dcPrintWrap"><button type="button" class="tbtn contorno" id="dcPrintWeek" style="width:100%;min-height:48px;justify-content:center">Stampa la settimana</button></div>
 
-    <p class="storialink"><a href="#storia">Il mio andamento e le settimane passate →</a></p>
+    <p class="storialink"><a href="#storia">Il mio andamento e le settimane passate</a></p>
   </section>
 </main>
 
@@ -955,7 +964,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&am
 function topH(){var t=document.querySelector(".top");return t?t.getBoundingClientRect().bottom:0;}
 function botH(){var b=document.querySelector(".tabbar");return b&&b.offsetHeight?Math.max(0,window.innerHeight-b.getBoundingClientRect().top):0;}
 function smooth(){return window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";}
-function toDays(){window.scrollTo({top:$("dcDays").getBoundingClientRect().top+window.scrollY-topH()-8,behavior:smooth()});}
+function toDays(){window.scrollTo({top:$("dcDayTitle").getBoundingClientRect().top+window.scrollY-topH()-8,behavior:smooth()});}
 /* Dopo una risposta, sul telefono porta la riga successiva nella parte alta dello schermo (se non è già ben visibile) */
 function advance(b){
   if(wide())return;
@@ -975,7 +984,7 @@ function opts(k,vals,wide){
   vals.forEach(function(v){h+='<button type="button" class="opt'+(wide?' wide':'')+'" data-dk="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+(cur===String(v))+'">'+esc(v)+'</button>';});
   return h+'</div>';
 }
-function capFor(k){var v=get(k);return v===""?"":v+" = "+LEG[+v];}
+function capFor(k){var v=get(k);return v===""?"":LEG[+v];}
 function rate(label,k,nota){
   return '<div class="rrow scala"><div class="rl">'+esc(label)+(nota?'<span class="hint">'+esc(nota)+'</span>':'')+'<span class="cap" data-cap="'+k+'">'+capFor(k)+'</span></div>'+opts(k,[0,1,2,3,4,5])+'</div>';
 }
@@ -985,23 +994,21 @@ var NOTA_INT="Quanto era forte la spinta a farlo, anche se non l’hai fatto";
 function slotHTML(d,s){
   var p="d"+d+"."+s+".", names=condNames(), h="";
   h+='<section class="slot" data-slot="'+s+'"'+(cur.s===s?'':' hidden')+'><div class="shr"><h2 class="sh">'+SLOTS[s]+'</h2><div class="manca" data-manca="'+s+'" aria-live="polite" hidden></div></div>';
-  h+='<div class="card"><h3>Comportamenti</h3>';
+  h+='<div class="blocco"><h3>Comportamenti</h3>';
   h+='<div class="grp c-rose"><div class="gt"><span class="dot"></span>Gesti autolesivi</div>'+rate("Intenzione",p+"aut_i",NOTA_INT)+yn("Azione",p+"aut_a")+'</div>';
   h+='<div class="grp c-lav"><div class="gt"><span class="dot"></span>Tentativi di suicidio</div>'+rate("Pensiero",p+"sui_p")+yn("Azione",p+"sui_a")+
      '<div class="care'+(+get(p+"sui_p")>=4?' on':'')+'" data-care="'+p+'sui_p">Se adesso i pensieri sono molto forti, apri <a href="#cassetta/sos">Sto male adesso</a> nella cassetta degli attrezzi o contatta il tuo terapeuta. In emergenza chiama il <b>112</b>.</div></div>';
-  var any=false;
-  names.forEach(function(n,i){ if(!n)return; any=true;
+  names.forEach(function(n,i){ if(!n)return;
     h+='<div class="grp c-sand"><div class="gt"><span class="dot"></span>'+esc(n)+'</div>'+rate("Intenzione",p+"c"+(i+1)+"_i",NOTA_INT)+yn("Azione",p+"c"+(i+1)+"_a")+'</div>';
   });
-  if(!any) h+='<div class="empty-cond">Non hai ancora scelto le tue condotte. <button type="button" class="linkbtn" data-open-setup>Aggiungile in “La mia settimana”</button>.</div>';
+  if(!names.every(Boolean)) h+='<button type="button" class="aggiungi" data-add-cond><span aria-hidden="true">+</span>Aggiungi una condotta da osservare</button>';
   h+='</div>';
-  h+='<div class="card emo c-teal"><h3>Emozioni</h3><div class="pad" style="padding-top:4px;padding-bottom:4px">';
+  h+='<div class="blocco c-teal"><h3><span class="dot"></span>Emozioni</h3><p class="legenda">Da 0, per niente, a 5, fortissimo.</p>';
   EMO.forEach(function(e){h+=rate(e,p+"e_"+e.toLowerCase());});
-  h+='</div><div class="legend">0 = per niente · 1 = un poco · 2 = alquanto · 3 = piuttosto forte · 4 = molto forte · 5 = fortissimo</div></div>';
-  h+='<div class="card"><h3>Note</h3><div class="pad">'+
+  h+='</div><div class="blocco"><h3>Note</h3>'+
      '<div class="fast" role="switch" aria-checked="'+(get("d"+d+".dig")==="1"?"true":"false")+'" tabindex="0"><span class="sw"></span><span><b>Oggi ho fatto il digiuno religioso</b><small>Facoltativo: serve a distinguerlo dal saltare i pasti</small></span></div>'+
      '<div class="field" style="margin:0"><label for="t_'+p+'al">Altro <span style="font-weight:400;color:var(--muted)">(facoltativo, breve)</span></label><textarea class="short" id="t_'+p+'al" data-dk="'+p+'altro" maxlength="120" placeholder="Es. cosa ho comprato, quanto…">'+esc(get(p+"altro"))+'</textarea></div>'+
-     '</div></div>';
+     '</div>';
   return h+'</section>';
 }
 
@@ -1019,22 +1026,33 @@ function freqCount(){
 function freqText(){var n=freqCount();return n+(n===1?" volta":" volte")+" su 14";}
 function renderFreq(){var el=$("dcFreq");if(el)el.textContent=freqText();}
 function slotFilled(d,s){var pre="d"+d+"."+s+".",f=S().f;for(var k in f){if(k.indexOf(pre)===0&&get(k)!=="")return true;}return false;}
+/* Le lune: ogni metà è una mezza giornata. Piena = tutte le risposte, tenue = solo alcune (stessi campi contati da «Mancano»). */
+function chiavi(){
+  var a=["aut_i","aut_a","sui_p","sui_a"];
+  condNames().forEach(function(n,i){if(n)a.push("c"+(i+1)+"_i","c"+(i+1)+"_a");});
+  return a.concat(EMO.map(function(e){return "e_"+e.toLowerCase();}));
+}
+function statoFascia(d,s){
+  if(chiavi().every(function(k){return get("d"+d+"."+s+"."+k)!=="";}))return "full";
+  return slotFilled(d,s)?"half":"";
+}
+var prima={};
 function renderDays(){
   renderFreq();
-  var t=todayIdx(),h="";
+  var t=todayIdx(),h="",wk=S().wk,box=$("dcDays");
+  var fuoco=box.contains(document.activeElement)?document.activeElement.dataset.day:null;
+  var DETTO={full:"compilata",half:"compilata in parte","":"da compilare"};
+  var lit=function(k,st){var nuovo=st==="full"&&k in prima&&prima[k]!=="full";prima[k]=st;return st+(nuovo?" accendi":"");};
   for(var i=0;i<7;i++){
-    var dt=dayDate(i), a=slotFilled(i,"m"), b=slotFilled(i,"p");
-    h+='<button type="button" class="day'+(i===t?' today':'')+'" data-day="'+i+'" aria-current="'+(i===cur.d)+'">'+
-       '<b>'+(dt?GG[dt.getDay()]:"G"+(i+1))+'</b><span>'+(dt?dd(dt):"giorno "+(i+1))+'</span><i class="'+(a&&b?"full":(a||b?"half":""))+'"></i></button>';
+    var dt=dayDate(i), a=statoFascia(i,"m"), b=statoFascia(i,"p");
+    var nome=(dt?GGL[dt.getDay()]+" "+dt.getDate()+" "+MESI[dt.getMonth()]:"Giorno "+(i+1))+", mattina "+DETTO[a]+", pomeriggio "+DETTO[b]+(i===t?", oggi":"");
+    h+='<button type="button" class="day'+(i===t?' today':'')+'" data-day="'+i+'" aria-current="'+(i===cur.d)+'" aria-label="'+nome+'">'+
+       '<b>'+(i===t?'oggi':dt?GG[dt.getDay()].charAt(0):"G")+'</b><svg viewBox="0 0 33 33" aria-hidden="true" focusable="false"><circle class="disco" cx="16.5" cy="16.5" r="15.75"/>'+
+       '<path class="meta-l '+lit(wk+"."+i+"m",a)+'" data-meta="m" d="M15.4 3.2A13.3 13.3 0 0 0 15.4 29.8Z"/><path class="meta-l '+lit(wk+"."+i+"p",b)+'" data-meta="p" d="M17.6 3.2A13.3 13.3 0 0 1 17.6 29.8Z"/></svg>'+
+       '<span class="num">'+(dt?dt.getDate():i+1)+'</span></button>';
   }
-  $("dcDays").innerHTML=h;
-  if(renderDays.lastCentered!==cur.d){renderDays.lastCentered=cur.d;centerDay();}
-}
-/* Centra il giorno scelto nella striscia scorrendo SOLO in orizzontale (mai la pagina) */
-function centerDay(){
-  var box=$("dcDays"),c=box.querySelector('.day[aria-current="true"]'); if(!c)return;
-  var target=c.offsetLeft-(box.clientWidth-c.offsetWidth)/2;
-  box.scrollLeft=Math.max(0,target);
+  box.innerHTML=h;
+  if(fuoco!=null){var f=box.querySelector('[data-day="'+fuoco+'"]');if(f)f.focus({preventScroll:true});}
 }
 function renderDay(){
   var dt=dayDate(cur.d);
@@ -1055,19 +1073,32 @@ function renderNav(){
 function renderSetup(){
   view().querySelectorAll("#dcSetup input[data-dk], #dc_strat").forEach(function(el){ if(document.activeElement!==el) el.value=get(el.dataset.dk); });
   view().querySelector('[data-group="fuori"]').innerHTML=opts("fuori",["Sì","No"],true).replace(/^<div class="opts">|<\/div>$/g,"");
-  renderSugg(); renderSetupSub();
+  renderSetupSub();
 }
-function renderSugg(){
-  var used=condNames().map(function(x){return x.toLowerCase();}), full=used.every(function(x){return x;});
-  $("dcSugg").innerHTML=SUGG.map(function(s){return '<button type="button" class="chip" data-sugg="'+esc(s)+'"'+(full||used.indexOf(s.toLowerCase())>=0?" disabled":"")+'>+ '+esc(s)+'</button>';}).join("");
+/* Finestra per aggiungere una condotta: scrive nel primo dei campi c1-c4 ancora vuoto */
+function chiediCondotta(){
+  var usate=condNames().map(function(x){return x.toLowerCase();});
+  A.openModal('<h2 tabindex="-1" id="nc_t">Condotta da osservare</h2><p>Un comportamento che riconosci come problematico per te. Resta nella scheda per tutta la settimana.</p>'+
+    '<label class="lab" for="nc_nome">Come la chiami</label><input type="text" id="nc_nome" maxlength="40" autocomplete="off">'+
+    '<div class="esempi" role="group" aria-label="Esempi">'+SUGG.filter(function(s){return usate.indexOf(s.toLowerCase())<0;}).map(function(s){return '<button type="button" aria-pressed="false">'+esc(s)+'</button>';}).join("")+'</div>'+
+    '<div class="acts fisse"><button type="button" class="tbtn primary" id="nc_ok" disabled>Aggiungi</button><button type="button" class="tbtn" data-close>Annulla</button></div>');
+  var inp=$("nc_nome"), ok=$("nc_ok"), es=[].slice.call(document.querySelectorAll("#sheet .esempi button"));
+  function stato(){var v=inp.value.trim();ok.disabled=!v;es.forEach(function(b){b.setAttribute("aria-pressed",String(b.textContent===v));});}
+  function salva(){
+    var v=inp.value.trim(); if(!v)return;
+    for(var i=1;i<=4;i++){if(!get("c"+i).trim()){set("c"+i,v);break;}}
+    A.closeModal(); renderSetup(); renderDays(); renderDay();
+  }
+  es.forEach(function(b){b.onclick=function(){inp.value=b.textContent;stato();};});
+  inp.oninput=stato; inp.onkeydown=function(e){if(e.key==="Enter")salva();}; ok.onclick=salva;
+  $("nc_t").focus({preventScroll:true});
 }
 function renderSetupSub(){
   var n=get("nome"),d=parseD(get("inizio"));
-  var parts=[]; if(n)parts.push(n); if(d)parts.push("dal "+dd(d));
   var wt=$("dc_inizio"); if(wt)wt.textContent=weekText(d);
-  var sv=get("strat").trim(); $("dcStratSub").textContent=sv?"· "+(sv.length>28?sv.slice(0,28)+"…":sv):"· da scrivere";
-  $("dcSetupSub").textContent=parts.length?"· "+parts.join(" · "):"· da compilare";
-  A.setBrand("Diary card",d?("settimana dal "+d.getDate()+" "+MESI[d.getMonth()]):"bi-giornaliera");
+  var sv=get("strat").trim(); $("dcStratSub").textContent=sv?(sv.length>36?sv.slice(0,36)+"…":sv):"da scrivere";
+  $("dcSetupSub").textContent=n||"nome da scrivere";
+  A.setBrand("Diary card","");
 }
 /* Settimana finita (oggi dopo inizio+6): riquadro con «Stampa la settimana» e «Inizia la nuova» */
 function renderEnd(){
@@ -1078,15 +1109,15 @@ function renderEnd(){
   var last=!over&&!!e&&+t===+e;
   box.hidden=!(over||last); wrap.hidden=over||last;
   if(last){box.innerHTML='<p style="margin:0 0 10px;font-weight:600">Oggi è l’ultimo giorno della settimana: ricordati di stampare la scheda entro le 16:15.</p>'+
-    '<button type="button" class="tbtn primary" id="dcEndPrint" style="width:100%;min-height:48px;justify-content:center">⎙ Stampa la settimana</button>';return;}
+    '<button type="button" class="tbtn primary" id="dcEndPrint" style="width:100%;min-height:48px;justify-content:center">Stampa la settimana</button>';return;}
   if(!over){box.innerHTML="";return;}
   function sd(d){return GG[d.getDay()].toLowerCase()+" "+d.getDate()+"/"+(d.getMonth()+1);}
   box.innerHTML='<p style="margin:0 0 10px;font-weight:600">La settimana da '+sd(b)+' a '+sd(e)+' è finita.</p>'+
-    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="tbtn" id="dcEndPrint" style="flex:1;min-width:150px;min-height:48px;justify-content:center">⎙ Stampa la settimana</button>'+
-    '<button type="button" class="tbtn primary" id="dcEndNew" style="flex:1;min-width:150px;min-height:48px;justify-content:center">↻ Inizia la nuova</button></div>';
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="tbtn" id="dcEndPrint" style="flex:1;min-width:150px;min-height:48px;justify-content:center">Stampa la settimana</button>'+
+    '<button type="button" class="tbtn primary" id="dcEndNew" style="flex:1;min-width:150px;min-height:48px;justify-content:center">Inizia la nuova</button></div>';
 }
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&A&&!view().hidden)renderEnd();});
-function renderAll(){placeSetup();renderEnd();renderSetup();renderDays();renderDay();}
+function renderAll(){renderEnd();renderSetup();renderDays();renderDay();}
 
 /* ---------- Eventi (solo dentro la diary card) ---------- */
 document.addEventListener("click",function(ev){
@@ -1103,14 +1134,10 @@ document.addEventListener("click",function(ev){
   }
   var dy=ev.target.closest("[data-day]"); if(dy){cur.d=+dy.dataset.day; renderDays(); renderDay(); toDays(); return;}
   var sl=ev.target.closest(".seg [data-slot]"); if(sl){cur.s=sl.dataset.slot; showSlot(); return;}
-  var sg=ev.target.closest("[data-sugg]"); if(sg){
-    for(var i=1;i<=4;i++){if(!get("c"+i).trim()){set("c"+i,sg.dataset.sugg);break;}}
-    renderSetup(); renderDay(); return;
-  }
+  if(ev.target.closest("[data-add-cond]")){chiediCondotta();return;}
   var mb=ev.target.closest(".manca button"); if(mb){toMissing(mb.parentNode.dataset.manca||cur.s);return;}
   if(ev.target.closest("#dcPrintWeek")||ev.target.closest("#dcEndPrint")){A.printWeek();return;}
   if(ev.target.closest("#dcEndNew")){A.newWeek();return;}
-  if(ev.target.closest("[data-open-setup]")){var s=$("dcSetup");s.open=true;s.scrollIntoView({behavior:"smooth"});return;}
 });
 /* ---------- Risposte mancanti: scale e Sì/No della mezza giornata aperta (le condotte solo se hanno un nome) ---------- */
 function emptyRows(s){
@@ -1144,14 +1171,6 @@ function toMissing(s){
   clearTimeout(toMissing.t); toMissing.t=setTimeout(function(){r.classList.remove("qui");},1800);
   var b=r.querySelector(".opt"); if(b)b.focus({preventScroll:true});
 }
-/* «La mia settimana» resta in alto finché mancano nome, data di inizio o i nomi delle condotte.
-   Si sposta solo quando la pagina viene ridisegnata, mai mentre si sta scrivendo. */
-function placeSetup(){
-  var box=$("dcSetup"), daFare=!get("nome").trim()||!parseD(get("inizio"))||!condNames().some(Boolean);
-  if(box.contains(document.activeElement))return;
-  if(daFare)view().insertBefore(box,$("dcDays"));
-  else $("dcWeek").insertBefore(box,$("dcStrat"));
-}
 function showSlot(){
   view().querySelectorAll(".slot").forEach(function(x){x.hidden=x.dataset.slot!==cur.s;});
   view().querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.slot===cur.s));});
@@ -1160,7 +1179,7 @@ function showSlot(){
 document.addEventListener("input",function(ev){
   var el=ev.target; if(!el.dataset||!el.dataset.dk)return;
   set(el.dataset.dk,el.value);
-  if(/^c\d$/.test(el.dataset.dk)){renderSugg();clearTimeout(document._ct);document._ct=setTimeout(renderDay,500);}
+  if(/^c\d$/.test(el.dataset.dk)){clearTimeout(document._ct);document._ct=setTimeout(function(){renderDays();renderDay();},500);}
   if(el.dataset.dk==="nome"||el.dataset.dk==="strat")renderSetupSub();
   if(/^d\d/.test(el.dataset.dk)){clearTimeout(document._dt);document._dt=setTimeout(renderDays,400);}
 });
@@ -1667,7 +1686,8 @@ document.getElementById("btnMenu").onclick=function(){
 };
 function showHelp(){
   openModal('<h2>Come si usa</h2>'+
-  '<h4>La diary card</h4><ul><li>In <b>La mia settimana</b> scrivi nome, data di inizio e le condotte che vuoi osservare (fino a 4).</li>'+
+  '<h4>La diary card</h4><ul><li>In <b>Comportamenti</b> tocca <b>Aggiungi una condotta da osservare</b> (fino a 4). Nome e strategie stanno in fondo, in <b>La settimana</b>.</li><li>In alto ogni luna è un giorno: la metà sinistra è la mattina, la destra il pomeriggio. Oro pieno: tutte le risposte; chiaro e tratteggiato: solo alcune.</li>'+
+  '<li>Per correggere o cancellare il nome di una condotta apri <b>La mia settimana</b>, in fondo. Scorrendo col dito a destra o a sinistra cambi fascia o giorno.</li>'+
   '<li>Scegli il giorno e la fascia (mattina o pomeriggio), poi tocca i numeri: <b>0</b> = per niente … <b>5</b> = fortissimo. Se tocchi di nuovo lo stesso numero lo cancelli.</li>'+
   '<li><b>Intenzione</b> è quanto era forte la spinta a farlo, anche se poi non l’hai fatto. <b>Azione</b> è se è successo. Per esempio, con il rimuginio: il numero è quanto ti sentivi tirare dentro quei pensieri; Azione «Sì» se ci sei rimasta dentro.</li>'+
   '<li>Su un computer vedi mattina e pomeriggio affiancati.</li></ul>'+
@@ -2233,17 +2253,37 @@ function openPeriodo(){
   upd();
 }
 function printHTML(){if(printFn)return printFn();if(curView==="storia")return cur.w?weekPrint():"";return curView==="diary"?DiaryCard.buildPrint(colorPrint):curView==="pian"?buildPian():(curView==="check"?buildCheck():(curView==="cassetta"?buildCassa():buildPrint()));}
+/* Se il nome manca lo si può scrivere qui: è lo stesso dato di «La mia settimana». Il PDF già creato non vale più. */
+var chiediNome=false;
+function campoNome(){return chiediNome?'<div class="nomefoglio"><label class="lab" for="p_nome">Nome sul foglio <span style="font-weight:400;color:var(--muted)">(facoltativo)</span></label><input type="text" id="p_nome" autocomplete="off" value="'+esc(S.nome)+'"></div>':"";}
+function legaNome(html){
+  var go=document.getElementById("p_go"), inp=document.getElementById("p_nome"), t=null;
+  function aggiorna(){
+    var h=printFn?printFn():printHTML(), box=document.getElementById("prevBox");
+    document.getElementById("print").innerHTML=h; if(box){box.innerHTML=h;fitPreview();}
+    return h;
+  }
+  go.onclick=function(){savePdf(html);};
+  if(!inp)return;
+  inp.oninput=function(){
+    S.nome=inp.value; save();
+    var note=sheet.querySelector('[role="status"]'); if(note)note.remove();
+    go.disabled=false; go.textContent="Crea il PDF"; go.onclick=function(){clearTimeout(t);savePdf(aggiorna());};
+    clearTimeout(t); t=setTimeout(function(){aggiorna();if(curView==="diary")DiaryCard.render();},300);
+  };
+}
 function openPrint(fn,nameFn){
   if(typeof fn==="function"){printFn=fn;printNameFn=typeof nameFn==="function"?nameFn:null;}else{printFn=null;printNameFn=null;}
   dropEmpty();
+  if(!document.getElementById("p_nome"))chiediNome=curView==="diary"&&!printFn&&!S.nome;
   var html=printHTML();
   document.getElementById("print").innerHTML=html;
   openModal('<h2>Anteprima di stampa</h2><p style="margin-top:0;color:var(--muted);font-size:14px">Foglio A4 orizzontale. Controlla che sia tutto giusto, poi stampa o salva il PDF.</p>'+
     '<div class="themeseg" role="group" aria-label="Colori della stampa" style="margin:0 0 12px;max-width:360px"><button type="button" data-pc="0" aria-pressed="'+(!colorPrint)+'">Bianco e nero</button><button type="button" data-pc="1" aria-pressed="'+colorPrint+'">A colori</button></div>'+
-    '<div class="acts" style="margin:0 0 12px"><button class="tbtn primary" id="p_go">Crea il PDF</button><button class="tbtn" data-close>Chiudi</button></div>'+
+    campoNome()+'<div class="acts" style="margin:0 0 12px"><button class="tbtn primary" id="p_go">Crea il PDF</button><button class="tbtn" data-close>Chiudi</button></div>'+
     '<div class="prev-scroll" id="prevBox">'+html+'</div>',true);
   fitPreview();
-  document.getElementById("p_go").onclick=function(){savePdf(html);};
+  legaNome(html);
   sheet.querySelectorAll("[data-pc]").forEach(function(b){b.onclick=function(){colorPrint=b.dataset.pc==="1";try{localStorage.setItem(PK,colorPrint?"1":"0");}catch(e){}openPrint(printFn,printNameFn);};});
   var cl=sheet.querySelector(".acts [data-close]");if(cl)cl.addEventListener("click",function(){printFn=null;printNameFn=null;});
 }
@@ -2325,6 +2365,7 @@ var SWK="diarioget.printcolor.sett", weekColor=true;
 function printWeek(){
   ensureInizio(); dropEmpty(); closeModal();
   try{weekColor=localStorage.getItem(SWK)!=="0";}catch(e){}
+  chiediNome=!S.nome;
   printNameFn=function(){var d=new Date();return "diary-card-"+S.inizio+"-"+oraNome(d)+".pdf";};
   showWeek();
 }
@@ -2336,10 +2377,10 @@ function showWeek(){
   document.getElementById("print").innerHTML=html;
   openModal('<h2>Stampa la settimana</h2><p style="margin-top:0;color:var(--muted);font-size:14px">La diary card della settimana, in 2 pagine A4 orizzontali.</p>'+
     '<div class="themeseg" role="group" aria-label="Colori della stampa" style="margin:0 0 12px;max-width:360px"><button type="button" data-pc="0" aria-pressed="'+(!color)+'">Bianco e nero</button><button type="button" data-pc="1" aria-pressed="'+color+'">A colori</button></div>'+
-    '<div class="acts" style="margin:0 0 12px"><button class="tbtn primary" id="p_go">Crea il PDF</button><button class="tbtn" data-close>Chiudi</button></div>'+
+    campoNome()+'<div class="acts" style="margin:0 0 12px"><button class="tbtn primary" id="p_go">Crea il PDF</button><button class="tbtn" data-close>Chiudi</button></div>'+
     '<div class="prev-scroll" id="prevBox">'+html+'</div>',true);
   fitPreview();
-  document.getElementById("p_go").onclick=function(){savePdf(html);};
+  legaNome(html);
   sheet.querySelectorAll("[data-pc]").forEach(function(b){b.onclick=function(){
     weekColor=b.dataset.pc==="1";try{localStorage.setItem(SWK,weekColor?"1":"0");}catch(e){}
     showWeek();
@@ -4196,7 +4237,7 @@ document.addEventListener("click",function(ev){
 var cur={c:null,k:null,w:null}, curView="diary";
 function setBrand(t,sub){document.getElementById("brandT").textContent=t;document.getElementById("brandSub").textContent=sub;}
 function showView(v){
-  curView=v;
+  curView=v; document.body.setAttribute("data-view",v);
   ["diary","crisi","pian","check","cassetta","guida","storia"].forEach(function(x){document.getElementById("v-"+x).hidden=v!==x;});
   document.getElementById("btnPrint").hidden=v==="guida"||(v==="pian"&&!pianHas(S.pian));
   document.querySelectorAll(".views [data-view], .tabbar [data-view]").forEach(function(b){if(b.dataset.view===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
@@ -4410,7 +4451,7 @@ window.lunarioVuoto=function(){
 S=load(); ensureInizio();
 try{localStorage.setItem(SK+".test","1");localStorage.removeItem(SK+".test");}catch(e){storeOK=false;document.getElementById("warnStore").hidden=false;}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
-DiaryCard.init({S:function(){return S;},save:function(){save();},setBrand:setBrand,printWeek:printWeek,newWeek:newWeek});
+DiaryCard.init({S:function(){return S;},save:function(){save();},setBrand:setBrand,openModal:openModal,closeModal:closeModal,printWeek:printWeek,newWeek:newWeek});
 route();
 /* ---------- Dati salvati illeggibili: l'avviso resta, anche ai riavvii, finché non si tocca «Ho capito» ---------- */
 (function(){
@@ -4490,6 +4531,13 @@ var primo=el("button","tbtn primary",vecchio?"Esporta i miei dati":"Carica i dat
 var link=el("a","tbtn",vecchio?"Apri Lunario":"Apri la versione precedente"); link.href=vecchio?NUOVO:VECCHIO;
 var dopo=el("button","tbtn","Non adesso"); dopo.type="button";
 az.appendChild(primo); if(vecchio||!sullaHome) az.appendChild(link); az.appendChild(dopo); w.appendChild(az); box.appendChild(w);
+if(!vecchio){
+  /* nell'indirizzo nuovo sta su una riga, così al primo uso si vede subito la diary card: «Come fare» apre testo e comandi */
+  var testo=w.querySelector(".avviso-testo"), riga=el("div","avviso-riga"), come=el("button","linkbtn","Come fare"); come.type="button";
+  come.setAttribute("aria-expanded","false"); testo.hidden=az.hidden=true;
+  riga.appendChild(w.querySelector(".avviso-titolo")); riga.appendChild(come); w.insertBefore(riga,w.firstChild);
+  come.addEventListener("click",function(){var apri=testo.hidden; testo.hidden=az.hidden=!apri; come.setAttribute("aria-expanded",String(apri)); come.textContent=apri?"Chiudi":"Come fare";});
+}
 top.parentNode.insertBefore(box,top.nextSibling);
 primo.addEventListener("click",function(){
   if(vecchio){var m=$("btnMenu"); if(m){m.click(); var t=$("m_tr"); if(t) t.click();}}   // apre «Esporta o carica i dati»
@@ -4541,7 +4589,7 @@ dopo.addEventListener("click",function(){try{localStorage.setItem(CH,String(Date
 <script>
 /* ---------- Service worker e avviso «C’è una versione nuova» ---------- */
 /* VERSIONE_APP e VERSIONE in sw.js (lunario-vN) vanno cambiati insieme */
-var VERSIONE_APP=23;
+var VERSIONE_APP=24;
 if("serviceWorker" in navigator){window.addEventListener("load",function(){
   var reg=null, avviso=null, rimandato=false;
   /* Testo scritto e non ancora aggiunto (i campi «Scrivine una tua», l'unico che non si salva mentre si scrive): ricaricando andrebbe perso.
