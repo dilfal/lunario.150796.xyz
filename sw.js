@@ -1,16 +1,17 @@
 /* Service worker di Lunario: la app si apre anche senza rete.
    Non tocca i dati del diario (stanno nel localStorage del telefono).
    Si cambia VERSIONE a ogni modifica dei file, così i telefoni scaricano la copia nuova. */
-var VERSIONE = 'lunario-v21';
+/* VERSIONE qui e VERSIONE_APP in index.html vanno cambiati insieme */
+var VERSIONE = 'lunario-v22';
 var NUCLEO = ['./', 'index.html', 'manifest.webmanifest', 'icona-180.png', 'icona-192.png', 'icona-512.png', 'img/cielo-notte.webp', 'img/cielo-alba.webp', 'fonts/fraunces-600.woff2', 'vendor/html2canvas.min.js', 'vendor/jspdf.umd.min.js'];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(VERSIONE).then(function (c) { return c.addAll(NUCLEO); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(VERSIONE).then(function (c) { return c.addAll(NUCLEO.map(function (f) { return new Request(f, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (nomi) {
-    return Promise.all(nomi.filter(function (n) { return n !== VERSIONE; }).map(function (n) { return caches.delete(n); }));
+    return Promise.all(nomi.filter(function (n) { return n.indexOf('lunario-') === 0 && n !== VERSIONE; }).map(function (n) { return caches.delete(n); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
